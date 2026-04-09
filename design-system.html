@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Design System — Ricardo Filgueiras</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            300: '#d6d3d1',
+                            400: '#a8a29e',
+                            500: '#78716c',
+                            600: '#57534e',
+                            700: '#44403c',
+                            800: '#292524',
+                            900: '#1c1917',
+                        },
+                        'brand-python': '#3776AB',
+                        'brand-green': '#34D399',
+                    },
+                    animation: {
+                        'spin-slow': 'spin 8s linear infinite',
+                        'shimmer': 'shimmer 2s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        shimmer: {
+                            from: { backgroundPosition: '0 0' },
+                            to: { backgroundPosition: '-200% 0' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* BASE STYLES */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #EAEAE5;
+            color: #1C1C1C;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* NOISE OVERLAY */
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.04;
+            pointer-events: none;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* REVEAL ON SCROLL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(2rem);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* TEXT MASK REVEAL */
+        .text-reveal-wrapper {
+            overflow: hidden;
+            display: inline-block;
+            vertical-align: bottom;
+        }
+
+        .text-reveal-content {
+            transform: translateY(110%);
+            opacity: 0;
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease;
+            display: block;
+        }
+
+        .reveal-active .text-reveal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* BEAM BUTTON */
+        .btn-beam {
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+            padding: 1px;
+            border-radius: 9999px;
+            display: inline-flex;
+        }
+
+        .btn-beam::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            z-index: -1;
+            background: conic-gradient(from 90deg at 50% 50%, transparent 0%, #34D399 50%, transparent 100%);
+            animation: spin 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .btn-beam:hover::before {
+            opacity: 1;
+        }
+
+        .btn-beam-inner {
+            background-color: #1c1917;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            z-index: 1;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* FLASHLIGHT CARD */
+        .flashlight-card {
+            background: rgba(255, 255, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.5s ease;
+        }
+
+        .flashlight-card::before {
+            content: "";
+            position: absolute;
+            inset: 0px;
+            background: radial-gradient(600px circle at var(--mouse-x, 0) var(--mouse-y, 0),
+                    rgba(52, 211, 153, 0.15),
+                    transparent 40%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .flashlight-card:hover::before {
+            opacity: 1;
+        }
+
+        /* GRID BACKGROUND */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image:
+                linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+        }
+
+        /* CUSTOM SCROLLBAR */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #EAEAE5; }
+        ::-webkit-scrollbar-thumb {
+            background: #d6d3d1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: #a8a29e; }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-brand-green selection:text-white pb-20 relative">
+
+    <div class="noise"></div>
+
+    <!-- MAIN NAV -->
+    <header class="fixed top-0 left-0 right-0 z-[100] border-b border-stone-300 bg-white/70 backdrop-blur-xl transition-all duration-300" id="main-nav">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-stone-900 flex items-center justify-center rounded-lg shadow-lg">
+                    <iconify-icon icon="solar:code-bold-duotone" class="text-white text-2xl"></iconify-icon>
+                </div>
+                <div>
+                    <span class="font-display font-bold tracking-tight text-lg block leading-none">RF<span class="text-brand-green">.SYSTEM</span></span>
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-stone-400">Design System v1.0</span>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-10 text-[11px] font-mono uppercase tracking-[0.2em] text-stone-500">
+                <a href="#hero" class="hover:text-stone-900 transition-colors">Intro</a>
+                <a href="#foundation" class="hover:text-stone-900 transition-colors">Foundation</a>
+                <a href="#lab" class="hover:text-stone-900 transition-colors">The Lab</a>
+                <a href="#python" class="hover:text-stone-900 transition-colors">Python Core</a>
+            </nav>
+
+            <a href="mailto:ricardo@example.com" class="btn-beam">
+                <span class="btn-beam-inner bg-stone-900">Get in Touch</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-[1440px] mx-auto bg-white border-x border-stone-200 shadow-2xl overflow-hidden pt-20">
+        
+        <!-- HERO SECTION -->
+        <section id="hero" class="relative min-h-[95vh] flex flex-col justify-center px-8 md:px-24 border-b border-stone-200 bg-grid">
+            <div class="absolute top-0 right-0 w-full h-full overflow-hidden pointer-events-none opacity-20">
+                <div class="absolute top-20 right-20 animate-float text-[20vw] opacity-10 font-bold mix-blend-multiply select-none">PYTHON</div>
+                <div class="absolute -bottom-20 -left-20 animate-float delay-1000 text-[15vw] opacity-10 font-bold mix-blend-multiply select-none">LOGIC</div>
+            </div>
+
+            <div class="max-w-4xl relative z-10">
+                <div class="reveal delay-100 flex items-center gap-3 mb-8">
+                    <span class="px-2 py-1 bg-stone-100 border border-stone-200 rounded text-[10px] font-mono uppercase tracking-widest text-stone-500">Ricardo Filgueiras</span>
+                    <span class="h-px w-8 bg-stone-300"></span>
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-brand-green">Especialista em IA & Dados</span>
+                </div>
+
+                <h1 class="font-display text-7xl md:text-[8rem] font-bold tracking-tighter leading-[0.9] mb-10">
+                    <span class="text-reveal-wrapper"><span class="text-reveal-content">Systemic</span></span><br>
+                    <span class="text-reveal-wrapper"><span class="text-reveal-content delay-200 text-stone-400">Elegance</span></span>
+                </h1>
+
+                <p class="text-xl md:text-2xl text-stone-500 max-w-2xl leading-relaxed font-light reveal delay-500">
+                    Um ecossistema de design onde o rigor do <span class="font-mono text-brand-python font-medium">Python</span> encontra a fluidez de interfaces modernas e intuitivas.
+                </p>
+
+                <div class="mt-12 flex flex-wrap gap-6 reveal delay-700">
+                    <a href="#lab" class="px-8 py-4 bg-stone-900 text-white rounded font-mono text-xs uppercase tracking-widest shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all">
+                        Explorar Lab
+                    </a>
+                    <a href="#python" class="px-8 py-4 border border-stone-200 hover:bg-stone-50 rounded font-mono text-xs uppercase tracking-widest transition-all">
+                        Python Core
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOUNDATION SECTION -->
+        <section id="foundation" class="border-b border-stone-200">
+            <div class="p-12 md:p-24">
+                <div class="mb-20">
+                    <span class="text-xs font-mono uppercase tracking-[0.3em] text-stone-400 block mb-4">01 / Foundation</span>
+                    <h2 class="text-5xl md:text-6xl font-display font-medium tracking-tight">Design DNA</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-24">
+                    <!-- Typography -->
+                    <div class="space-y-12">
+                        <div class="reveal">
+                            <h3 class="text-xs font-mono uppercase tracking-widest text-brand-green mb-8">Typography</h3>
+                            <div class="space-y-10">
+                                <div>
+                                    <p class="text-[10rem] leading-none font-display font-bold -ml-2 tracking-tighter">Aa</p>
+                                    <div class="flex justify-between items-end">
+                                        <p class="text-2xl font-display font-medium">Space Grotesk</p>
+                                        <span class="text-xs font-mono text-stone-400">Display / Headings</span>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-8 pt-8 border-t border-stone-100">
+                                    <div>
+                                        <p class="text-4xl font-sans mb-2">Ab</p>
+                                        <p class="text-sm font-sans">Inter</p>
+                                        <p class="text-[10px] font-mono text-stone-400 uppercase">Body & UI</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-4xl font-mono mb-2">{}</p>
+                                        <p class="text-sm font-mono">JetBrains Mono</p>
+                                        <p class="text-[10px] font-mono text-stone-400 uppercase">Code & Metadata</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Colors -->
+                    <div class="reveal delay-300">
+                        <h3 class="text-xs font-mono uppercase tracking-widest text-brand-green mb-8">Color Palette</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="aspect-square bg-stone-900 rounded-2xl p-6 flex flex-col justify-end text-white shadow-xl hover:scale-[1.02] transition-transform">
+                                <span class="text-2xl font-display font-bold">Obsidian</span>
+                                <span class="text-xs font-mono opacity-50">#1C1917</span>
+                            </div>
+                            <div class="aspect-square bg-brand-green rounded-2xl p-6 flex flex-col justify-end text-stone-900 shadow-xl hover:scale-[1.02] transition-transform">
+                                <span class="text-2xl font-display font-bold">Signal</span>
+                                <span class="text-xs font-mono opacity-50">#34D399</span>
+                            </div>
+                            <div class="aspect-square bg-[#EAEAE5] rounded-2xl p-6 flex flex-col justify-end text-stone-900 border border-stone-200 shadow-sm hover:scale-[1.02] transition-transform">
+                                <span class="text-2xl font-display font-bold">Surface</span>
+                                <span class="text-xs font-mono opacity-50">#EAEAE5</span>
+                            </div>
+                            <div class="aspect-square bg-white rounded-2xl p-6 flex flex-col justify-end text-stone-900 border border-stone-100 shadow-sm hover:scale-[1.02] transition-transform relative overflow-hidden">
+                                <span class="text-2xl font-display font-bold">Pure</span>
+                                <span class="text-xs font-mono opacity-50">#FFFFFF</span>
+                                <iconify-icon icon="solar:sun-bold-duotone" class="absolute top-6 right-6 text-stone-100 text-4xl"></iconify-icon>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LAB SECTION -->
+        <section id="lab" class="bg-stone-50 py-24 px-8 md:px-24">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-24 gap-8">
+                    <div class="max-w-2xl">
+                        <span class="text-xs font-mono uppercase tracking-[0.3em] text-stone-400 block mb-4">02 / Components</span>
+                        <h2 class="text-5xl font-display font-medium tracking-tight">The Lab</h2>
+                        <p class="text-stone-500 mt-6 text-lg leading-relaxed">Uma coleção de componentes modulares construídos para performance e deleite visual.</p>
+                    </div>
+                    <div class="flex gap-4">
+                         <div class="w-12 h-12 rounded-full border border-stone-200 flex items-center justify-center text-stone-400 hover:text-stone-900 transition-colors cursor-pointer">
+                            <iconify-icon icon="solar:arrow-left-linear"></iconify-icon>
+                         </div>
+                         <div class="w-12 h-12 rounded-full bg-stone-900 flex items-center justify-center text-white cursor-pointer group">
+                            <iconify-icon icon="solar:arrow-right-linear" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                         </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Component Card 1 -->
+                    <div class="flashlight-card rounded-3xl p-10 hover:shadow-2xl transition-all" onmousemove="updateFlashlight(event, this)">
+                        <div class="w-14 h-14 bg-stone-900 rounded-2xl flex items-center justify-center text-white text-2xl mb-8 group-hover:scale-110 transition-transform">
+                            <iconify-icon icon="solar:stars-bold-duotone"></iconify-icon>
+                        </div>
+                        <h4 class="text-2xl font-display font-bold mb-4">Micro Motion</h4>
+                        <p class="text-stone-500 text-sm leading-relaxed mb-8">Animações baseadas em gatilhos de viewport e proximidade do mouse para maior engajamento.</p>
+                        <div class="pt-8 border-t border-stone-200/50 flex justify-between items-center text-[10px] font-mono text-stone-400 uppercase tracking-widest">
+                            <span>Interativo</span>
+                            <span>CSS / JS</span>
+                        </div>
+                    </div>
+
+                    <!-- Component Card 2 -->
+                    <div class="flashlight-card rounded-3xl p-10 border-stone-900/10" onmousemove="updateFlashlight(event, this)">
+                        <div class="w-14 h-14 bg-brand-green rounded-2xl flex items-center justify-center text-stone-900 text-2xl mb-8">
+                            <iconify-icon icon="solar:magic-stick-bold-duotone"></iconify-icon>
+                        </div>
+                        <h4 class="text-2xl font-display font-bold mb-4">Glass Panels</h4>
+                        <p class="text-stone-500 text-sm leading-relaxed mb-8">Uso estratégico de backdrop-blur para criar profundidade sem comprometer a legibilidade.</p>
+                        <div class="pt-8 border-t border-stone-200/50 flex justify-between items-center text-[10px] font-mono text-stone-400 uppercase tracking-widest">
+                            <span>Aesthetic</span>
+                            <span>Glassmorphism</span>
+                        </div>
+                    </div>
+
+                    <!-- Component Card 3 (The Python Core) -->
+                    <div class="flashlight-card rounded-3xl p-10 bg-stone-900 text-white" onmousemove="updateFlashlight(event, this)">
+                        <div class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-brand-green text-2xl mb-8">
+                             <iconify-icon icon="solar:database-bold-duotone"></iconify-icon>
+                        </div>
+                        <h4 class="text-2xl font-display font-bold mb-4">Data Infused</h4>
+                        <p class="text-stone-400 text-sm leading-relaxed mb-8">Componentes desenhados para apresentar fluxos de dados complexos de forma clara.</p>
+                        <div class="pt-8 border-t border-white/10 flex justify-between items-center text-[10px] font-mono text-stone-500 uppercase tracking-widest">
+                            <span>Data Viz</span>
+                            <span>D3 / Chart.js</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PYTHON CORE SECTION -->
+        <section id="python" class="py-24 border-b border-stone-200">
+             <div class="px-8 md:px-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-5 reveal">
+                        <span class="text-xs font-mono uppercase tracking-[0.3em] text-stone-400 block mb-4">03 / Logic Layer</span>
+                        <h2 class="text-5xl font-display font-medium tracking-tight mb-8">Pythonic Design</h2>
+                        <p class="text-stone-500 text-lg leading-relaxed mb-10">
+                            Meu processo de design é fundamentado na lógica. Utilizo Python para automação de design ops, análise de dados de usuários e prototipagem inteligente.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-6 h-6 rounded-full bg-brand-green/20 flex items-center justify-center text-brand-green mt-1">
+                                    <iconify-icon icon="solar:check-read-bold"></iconify-icon>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-stone-900">IA Integrada</h5>
+                                    <p class="text-stone-500 text-sm">Agentes de IA que auxiliam na tomada de decisão de UX.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-6 h-6 rounded-full bg-brand-green/20 flex items-center justify-center text-brand-green mt-1">
+                                    <iconify-icon icon="solar:check-read-bold"></iconify-icon>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-stone-900">Análise de Dados</h5>
+                                    <p class="text-stone-500 text-sm">Transformação de logs brutos em visualizações acionáveis.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 reveal delay-300">
+                        <div class="bg-stone-900 rounded-3xl p-8 shadow-2xl relative overflow-hidden group">
+                            <!-- Code Header -->
+                            <div class="flex items-center gap-2 mb-6">
+                                <div class="w-3 h-3 rounded-full bg-red-500/50"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500/50"></div>
+                                <span class="ml-4 text-[10px] font-mono text-stone-500">ux_core.py</span>
+                            </div>
+
+                            <!-- Code Content -->
+                            <pre class="font-mono text-sm leading-relaxed text-stone-300 overflow-x-auto">
+<span class="text-emerald-400">class</span> <span class="text-blue-300">DesignEngine</span>:
+    <span class="text-emerald-400">def</span> <span class="text-blue-300">__init__</span>(self, user_context):
+        self.context = user_context
+        self.aesthetic = <span class="text-orange-300">"Premium"</span>
+
+    <span class="text-emerald-400">def</span> <span class="text-blue-300">generate_ux</span>(self):
+        <span class="text-stone-500"># Analyze user behavior via Python logic</span>
+        insights = self.analyze_data(self.context)
+        
+        <span class="text-emerald-400">if</span> insights.is_complex:
+            <span class="text-emerald-400">return</span> self.simplify_interface()
+            
+        <span class="text-emerald-400">return</span> <span class="text-orange-300">"Seamless Experience"</span>
+
+<span class="text-stone-500"># Ricardo's approach to Design Thinking</span></pre>
+                            
+                            <!-- Floating Icon -->
+                            <iconify-icon icon="logos:python" class="absolute bottom-8 right-8 text-6xl opacity-20 group-hover:opacity-40 transition-opacity"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+             </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="max-w-[1440px] mx-auto py-20 px-8 md:px-24 bg-white border-x border-stone-200">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-10">
+            <div>
+                <p class="text-2xl font-display font-medium tracking-tight">Vamos criar algo <span class="text-brand-green">memorável</span>?</p>
+                <p class="text-stone-400 mt-2 font-mono text-[10px] uppercase tracking-widest">&copy; 2025 Ricardo Filgueiras • Built with Python & Passion</p>
+            </div>
+            
+            <div class="flex gap-6">
+                <a href="#" class="w-12 h-12 rounded-full border border-stone-200 flex items-center justify-center text-stone-400 hover:text-stone-900 transition-colors">
+                    <iconify-icon icon="fe:github"></iconify-icon>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full border border-stone-200 flex items-center justify-center text-stone-400 hover:text-stone-900 transition-colors">
+                    <iconify-icon icon="fe:linkedin"></iconify-icon>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full border border-stone-200 flex items-center justify-center text-stone-400 hover:text-stone-900 transition-colors">
+                    <iconify-icon icon="fe:youtube"></iconify-icon>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // FLASHLIGHT EFFECT
+        const updateFlashlight = (e, element) => {
+            const rect = element.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            element.style.setProperty("--mouse-x", `${x}px`);
+            element.style.setProperty("--mouse-y", `${y}px`);
+        };
+
+        // REVEAL ANIMATIONS
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal-active');
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal, .text-reveal-wrapper, h1, h2, h3').forEach(el => {
+            if (!el.classList.contains('text-reveal-wrapper')) {
+                el.classList.add('reveal');
+            }
+            observer.observe(el);
+        });
+
+        // NAVBAR SCROLL EFFECT
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('main-nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-2', 'bg-white/90', 'shadow-sm');
+                nav.classList.remove('py-4', 'bg-white/70');
+            } else {
+                nav.classList.add('py-4', 'bg-white/70');
+                nav.classList.remove('py-2', 'bg-white/90', 'shadow-sm');
+            }
+        });
+    </script>
+</body>
+
+</html>
