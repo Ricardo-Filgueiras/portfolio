@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Design System v3 — Ricardo Filgueiras</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        space: {
+                            950: '#070A14',
+                            900: '#0B1220',
+                            800: '#121A2B',
+                            700: '#1A2438',
+                            accent: '#3B82F6',
+                            highlight: '#60A5FA',
+                        }
+                    },
+                    animation: {
+                        'float-slow': 'float 20s ease-in-out infinite',
+                        'drift': 'drift 60s linear infinite',
+                        'pulse-glow': 'pulse-glow 4s ease-in-out infinite',
+                        'star-twinkle': 'twinkle 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-30px) rotate(1deg)' }
+                        },
+                        drift: {
+                            '0%': { backgroundPosition: '0 0' },
+                            '100%': { backgroundPosition: '100% 100%' }
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
+                            '50%': { opacity: '0.8', transform: 'scale(1.1)' }
+                        },
+                        twinkle: {
+                            '0%, 100%': { opacity: '0.3' },
+                            '50%': { opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* BASE STYLES */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #070A14;
+            color: #E6EDF7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* STRATOSPHERE LAYERS */
+        .strata-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .layer {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            opacity: 0.6;
+        }
+
+        .layer-1 {
+            background: radial-gradient(circle at 70% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 40%);
+            filter: blur(80px);
+            animation: float-slow 30s ease-in-out infinite;
+        }
+
+        .layer-2 {
+            background-image: 
+                radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 40px 70px, rgba(255,255,255,0.5), rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 50px 160px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 90px 40px, #fff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            opacity: 0.2;
+            animation: drift 100s linear infinite;
+        }
+
+        /* SVG WAVES / FLOWS */
+        .waves {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60vh;
+            z-index: 1;
+        }
+
+        .wave-path {
+            fill: none;
+            stroke-width: 0.5;
+            stroke: rgba(59, 130, 246, 0.15);
+            transition: all 1s ease;
+        }
+
+        /* GLASS CARD EVOLUTION */
+        .glass-strata {
+            background: rgba(18, 26, 43, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-strata:hover {
+            background: rgba(26, 36, 56, 0.6);
+            border-color: rgba(59, 130, 246, 0.3);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.6),
+                        0 0 40px -10px rgba(59, 130, 246, 0.2);
+        }
+
+        /* REVEAL ON SCROLL - LAYERED */
+        .reveal-layer {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-layer.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* CUSTOM NAVIGATION */
+        .nav-link {
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #3B82F6;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* LOGO BEAM */
+        .logo-glow {
+            filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.8));
+        }
+
+        /* TEXT MOTION */
+        .split-text {
+            overflow: hidden;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body class="selection:bg-space-accent/30">
+
+    <!-- ATMOSPHERIC BACKGROUND -->
+    <div class="strata-container">
+        <div class="layer layer-1"></div>
+        <div class="layer layer-2"></div>
+        
+        <!-- PLANET GLOW -->
+        <div class="absolute top-[10%] right-[10%] w-[30vw] h-[30vw] rounded-full bg-space-accent/5 filter blur-[120px] animate-pulse-glow"></div>
+        
+        <!-- DATA FLOWS (SVG) -->
+        <svg class="waves" preserveAspectRatio="none" viewBox="0 0 1440 320">
+            <path class="wave-path" d="M0,192L48,197.3C96,203,192,213,288,192C384,171,480,117,576,112C672,107,768,149,864,165.3C960,181,1056,171,1152,149.3C1248,128,1344,96,1392,80L1440,64" stroke-opacity="0.2">
+                <animate attributeName="d" dur="20s" repeatCount="indefinite" values="M0,192L48,197.3C96,203,192,213,288,192C384,171,480,117,576,112C672,107,768,149,864,165.3C960,181,1056,171,1152,149.3C1248,128,1344,96,1392,80L1440,64; M0,160L48,176C96,192,192,224,288,218.7C384,213,480,171,576,176C672,181,768,235,864,240C960,245,1056,203,1152,186.7C1248,171,1344,181,1392,186.7L1440,192; M0,192L48,197.3C96,203,192,213,288,192C384,171,480,117,576,112C672,107,768,149,864,165.3C960,181,1056,171,1152,149.3C1248,128,1344,96,1392,80L1440,64" />
+            </path>
+            <path class="wave-path" d="M0,64L48,80C96,96,192,128,288,128C384,128,480,96,576,106.7C672,117,768,171,864,176C960,181,1056,139,1152,122.7C1248,107,1344,117,1392,122.7L1440,128" stroke-dasharray="5,5">
+                 <animate attributeName="d" dur="25s" repeatCount="indefinite" values="M0,64L48,80C96,96,192,128,288,128C384,128,480,96,576,106.7C672,117,768,171,864,176C960,181,1056,139,1152,122.7C1248,107,1344,117,1392,122.7L1440,128; M0,128L48,144C96,160,192,192,288,186.7C384,181,480,139,576,122.7C672,107,768,117,864,122.7C960,128,1056,128,1152,112C1248,96,1344,64,1392,48L1440,32; M0,64L48,80C96,96,192,128,288,128C384,128,480,96,576,106.7C672,117,768,171,864,176C960,181,1056,139,1152,122.7C1248,107,1344,117,1392,122.7L1440,128" />
+            </path>
+        </svg>
+    </div>
+
+    <!-- HEADER -->
+    <header class="fixed top-0 left-0 w-full z-100 py-6 px-10 flex justify-between items-center transition-all duration-500" id="main-header">
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 glass-strata rounded-2xl flex items-center justify-center text-space-accent logo-glow">
+                <iconify-icon icon="solar:command-bold-duotone" class="text-3xl"></iconify-icon>
+            </div>
+            <div>
+                <span class="font-display font-extrabold text-2xl tracking-tighter uppercase leading-none block">RF<span class="text-space-accent">.SYSTEM</span></span>
+                <span class="text-[9px] font-mono text-space-highlight/40 uppercase tracking-[0.4em] leading-none">Stratospheric v3.0</span>
+            </div>
+        </div>
+
+        <nav class="hidden lg:flex items-center gap-12 text-[10px] font-mono uppercase tracking-[0.3em] text-space-highlight/60">
+            <a href="#intro" class="nav-link hover:text-white transition-colors">Orbit</a>
+            <a href="#strata" class="nav-link hover:text-white transition-colors">Strata</a>
+            <a href="#universe" class="nav-link hover:text-white transition-colors">Universe</a>
+        </nav>
+
+        <div class="flex items-center gap-6">
+            <div class="h-px w-20 bg-gradient-to-r from-transparent via-space-accent/30 to-transparent hidden md:block"></div>
+            <button class="px-6 py-3 glass-strata rounded-full text-[10px] font-mono uppercase tracking-widest text-white hover:text-space-accent transition-all group">
+                Establish Link
+                <iconify-icon icon="solar:arrow-right-up-linear" class="ml-2 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></iconify-icon>
+            </button>
+        </div>
+    </header>
+
+    <main class="relative z-10 pt-40 px-10 lg:px-24">
+        
+        <!-- HERO: THE STRATOSPHERE -->
+        <section id="intro" class="min-h-[80vh] flex flex-col justify-center items-start mb-40">
+            <div class="reveal-layer">
+                <div class="flex items-center gap-4 mb-10">
+                    <span class="h-px w-12 bg-space-accent"></span>
+                    <span class="text-[11px] font-mono text-space-accent uppercase tracking-[0.5em] animate-pulse">Altitude: High Focus</span>
+                </div>
+                
+                <h1 class="font-display text-7xl md:text-[10rem] font-black tracking-tighter leading-[0.85] text-white selection:text-space-accent mb-12">
+                    Systems <br>
+                    <span class="text-transparent border-t-2 border-white/10" style="-webkit-text-stroke: 1px rgba(255,255,255,0.4);">in Motion</span>
+                </h1>
+
+                <p class="text-2xl md:text-3xl text-space-highlight/50 font-light max-w-3xl leading-relaxed mb-16">
+                    Mergulhando em sistemas complexos através de camadas de <span class="text-white font-medium">Arquitetura de Dados</span> e <span class="text-white font-medium">Engenharia Visual</span>.
+                </p>
+
+                <div class="flex items-center gap-10">
+                    <div class="flex -space-x-4">
+                        <div class="w-14 h-14 rounded-full border-2 border-space-900 bg-space-800 glass-strata flex items-center justify-center text-xl" title="Python">
+                            <iconify-icon icon="logos:python"></iconify-icon>
+                        </div>
+                        <div class="w-14 h-14 rounded-full border-2 border-space-900 bg-space-800 glass-strata flex items-center justify-center text-xl" title="Data Science">
+                            <iconify-icon icon="solar:chart-2-bold-duotone" class="text-space-accent"></iconify-icon>
+                        </div>
+                        <div class="w-14 h-14 rounded-full border-2 border-space-900 bg-space-800 glass-strata flex items-center justify-center text-xl" title="Automation">
+                            <iconify-icon icon="solar:cpu-bold-duotone" class="text-space-highlight"></iconify-icon>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-mono text-space-highlight/30 uppercase tracking-[0.2em]">Full Stack <br> Tech Strata</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- STRATA: ARCHITECTURE -->
+        <section id="strata" class="mb-60">
+            <div class="mb-32 reveal-layer">
+                <h2 class="text-[11px] font-mono text-space-accent uppercase tracking-[1em] mb-6">01 / Foundation</h2>
+                <h3 class="text-5xl font-display font-bold text-white mb-10">Visual Architecture</h3>
+                <p class="text-space-highlight/40 max-w-xl text-lg">Movimento imersivo desenhado para guiar, não distrair. Cada camada representa um nível de complexidade em nossos sistemas.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+                <!-- Layer Highlight 1 -->
+                <div class="lg:col-span-4 glass-strata rounded-[40px] p-12 reveal-layer">
+                    <div class="text-huge text-white/5 font-display font-black text-9xl absolute top-6 right-6 select-none leading-none">01</div>
+                    <div class="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center text-3xl mb-12">
+                         <iconify-icon icon="solar:layers-minimalistic-bold-duotone" class="text-space-accent"></iconify-icon>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4">Hierarquia em Camadas</h4>
+                    <p class="text-space-highlight/50 text-sm leading-relaxed mb-10">Utilizamos planos de profundidade para separar o ruído da informação essencial. Estrutura é o nosso primeiro código.</p>
+                    <div class="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                        <div class="h-full w-2/3 bg-space-accent animate-pulse"></div>
+                    </div>
+                </div>
+
+                <!-- Layer Highlight 2 (The Fluidity) -->
+                <div class="lg:col-span-8 glass-strata rounded-[40px] p-12 overflow-hidden relative reveal-layer delay-200">
+                    <div class="absolute inset-0 z-0 opacity-20">
+                         <svg width="100%" height="100%" viewBox="0 0 800 400" preserveAspectRatio="none">
+                            <path d="M0 200 Q 200 100 400 200 T 800 200" fill="none" stroke="#3B82F6" stroke-width="2">
+                                <animate attributeName="d" values="M0 200 Q 200 100 400 200 T 800 200; M0 200 Q 200 300 400 200 T 800 200; M0 200 Q 200 100 400 200 T 800 200" dur="10s" repeatCount="indefinite" />
+                            </path>
+                         </svg>
+                    </div>
+                    <div class="relative z-10">
+                        <h4 class="text-3xl font-display font-bold mb-8">Fluidez Direcional</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                            <div>
+                                <p class="text-space-highlight/50 text-sm leading-relaxed mb-6">Nossas animações não são estáticas. Elas fluem como dados através de um pipeline. O movimento deve contar a história do processamento.</p>
+                                <ul class="space-y-4 text-[10px] font-mono text-space-accent uppercase tracking-widest">
+                                    <li class="flex items-center gap-3"><iconify-icon icon="solar:alt-arrow-right-bold" class="text-xs"></iconify-icon> Easing-based Motion</li>
+                                    <li class="flex items-center gap-3"><iconify-icon icon="solar:alt-arrow-right-bold" class="text-xs"></iconify-icon> Parallax Depth Layers</li>
+                                    <li class="flex items-center gap-3"><iconify-icon icon="solar:alt-arrow-right-bold" class="text-xs"></iconify-icon> Context-aware Transitions</li>
+                                </ul>
+                            </div>
+                            <div class="bg-black/20 rounded-3xl p-6 border border-white/5 font-mono text-[11px] text-space-highlight/40">
+                                <div class="text-space-accent mb-2">// Animation Log</div>
+                                <div>[SYS] Calibrating strata depth...</div>
+                                <div>[SYS] Injecting fluid momentum: <span class="text-white">v0.8s</span></div>
+                                <div class="animate-pulse">[RUN] Processing visual flow...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- UNIVERSE: PROJECTS (Based on PROJETOS.md) -->
+        <section id="universe" class="mb-60">
+            <div class="text-center mb-32 reveal-layer">
+                <h2 class="text-[11px] font-mono text-space-accent uppercase tracking-[1em] mb-6">02 / Universe</h2>
+                <h3 class="text-6xl font-display font-black text-white">Project Ecosystem</h3>
+            </div>
+
+            <!-- Segment Carousel / Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                <!-- Segment 1: Data Analytics -->
+                <div class="glass-strata rounded-[40px] p-10 reveal-layer" style="transition-delay: 100ms;">
+                    <div class="flex justify-between items-center mb-10">
+                        <div class="w-12 h-12 bg-space-accent/10 border border-space-accent/20 rounded-xl flex items-center justify-center text-space-accent text-2xl">
+                             <iconify-icon icon="solar:chart-square-bold-duotone"></iconify-icon>
+                        </div>
+                        <span class="text-[10px] font-mono text-space-highlight/20 uppercase tracking-[0.3em]">Segment / 01</span>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4 font-display">Data Science & Analysis</h4>
+                    <p class="text-space-highlight/50 text-sm mb-8 leading-relaxed">Transformação de dados brutos em informação estratégica através de clustering e BI.</p>
+                    
+                    <div class="space-y-3 mb-12">
+                        <a href="#" class="block p-4 bg-white/5 rounded-2xl border border-white/5 text-[11px] font-mono text-space-highlight/60 hover:text-white hover:border-space-accent/30 transition-all flex justify-between items-center group">
+                            <span>Segmentacao-Clientes-Clustering</span>
+                            <iconify-icon icon="solar:arrow-right-linear" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                        </a>
+                        <a href="#" class="block p-4 bg-white/5 rounded-2xl border border-white/5 text-[11px] font-mono text-space-highlight/60 hover:text-white hover:border-space-accent/30 transition-all flex justify-between items-center group">
+                            <span>Analise-Business-Intelligence</span>
+                            <iconify-icon icon="solar:arrow-right-linear" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                        </a>
+                    </div>
+                    
+                    <div class="flex items-center justify-between text-[9px] font-mono text-space-accent uppercase tracking-widest pt-6 border-t border-white/5">
+                        <span>7 Repositories</span>
+                        <span class="px-2 py-0.5 bg-space-accent/20 rounded">Active</span>
+                    </div>
+                </div>
+
+                <!-- Segment 3: Engineering -->
+                <div class="glass-strata rounded-[40px] p-10 reveal-layer" style="transition-delay: 200ms;">
+                    <div class="flex justify-between items-center mb-10">
+                        <div class="w-12 h-12 bg-space-highlight/10 border border-space-highlight/20 rounded-xl flex items-center justify-center text-space-highlight text-2xl">
+                             <iconify-icon icon="solar:settings-bold-duotone"></iconify-icon>
+                        </div>
+                        <span class="text-[10px] font-mono text-space-highlight/20 uppercase tracking-[0.3em]">Segment / 03</span>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4 font-display">Data Pipelines</h4>
+                    <p class="text-space-highlight/50 text-sm mb-8 leading-relaxed">Orquestração de workflows complexos com Spark, Airflow e Trino.</p>
+                    
+                    <div class="space-y-3 mb-12">
+                        <a href="#" class="block p-4 bg-white/5 rounded-2xl border border-white/5 text-[11px] font-mono text-space-highlight/60 hover:text-white hover:border-space-accent/30 transition-all flex justify-between items-center group">
+                            <span>maestro-airflow</span>
+                            <iconify-icon icon="solar:arrow-right-linear" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                        </a>
+                        <a href="#" class="block p-4 bg-white/5 rounded-2xl border border-white/5 text-[11px] font-mono text-space-highlight/60 hover:text-white hover:border-space-accent/30 transition-all flex justify-between items-center group">
+                            <span>esteira-spark</span>
+                            <iconify-icon icon="solar:arrow-right-linear" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                        </a>
+                    </div>
+                    
+                    <div class="flex items-center justify-between text-[9px] font-mono text-space-highlight/50 uppercase tracking-widest pt-6 border-t border-white/5">
+                        <span>5 Repositories</span>
+                        <span class="px-2 py-0.5 bg-white/5 rounded">Deployed</span>
+                    </div>
+                </div>
+
+                <!-- Segment 4: AI & Automation -->
+                <div class="glass-strata rounded-[40px] p-10 reveal-layer border-space-accent/30" style="transition-delay: 300ms;">
+                    <div class="flex justify-between items-center mb-10">
+                         <div class="w-12 h-12 bg-space-accent/20 border border-space-accent/40 rounded-xl flex items-center justify-center text-space-accent text-2xl">
+                             <iconify-icon icon="solar:box-bold-duotone"></iconify-icon>
+                        </div>
+                        <span class="text-[10px] font-mono text-space-highlight/20 uppercase tracking-[0.3em]">Segment / 04</span>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4 font-display">AI & Autonomous Agents</h4>
+                    <p class="text-space-highlight/50 text-sm mb-8 leading-relaxed">Automação inteligente e integração de modelos LLM para eficiência operacional.</p>
+                    
+                    <div class="space-y-3 mb-12">
+                        <a href="#" class="block p-4 bg-space-accent/10 rounded-2xl border border-space-accent/20 text-[11px] font-mono text-white hover:bg-space-accent/20 transition-all flex justify-between items-center group">
+                            <span>Agents-ferrametas-AI</span>
+                            <iconify-icon icon="solar:stars-bold" class="text-space-accent"></iconify-icon>
+                        </a>
+                        <a href="#" class="block p-4 bg-white/5 rounded-2xl border border-white/5 text-[11px] font-mono text-space-highlight/60 hover:text-white hover:border-space-accent/30 transition-all flex justify-between items-center group">
+                            <span>ai-video-cut</span>
+                            <iconify-icon icon="solar:arrow-right-linear" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                        </a>
+                    </div>
+                    
+                    <div class="flex items-center justify-between text-[9px] font-mono text-space-accent uppercase tracking-widest pt-6 border-t border-white/5">
+                        <span>4 Repositories</span>
+                        <span class="px-2 py-0.5 bg-space-accent/20 rounded font-bold animate-pulse">Running</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA: ESTABLISH LINK -->
+        <section class="mb-40 pt-20 reveal-layer">
+            <div class="glass-strata rounded-[60px] p-24 text-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-t from-space-accent/10 to-transparent"></div>
+                <div class="relative z-10">
+                    <h3 class="text-6xl md:text-8xl font-display font-black mb-10 text-white italic tracking-tighter">Ready for Orbit?</h3>
+                    <p class="text-space-highlight/50 text-xl max-w-xl mx-auto mb-16 leading-relaxed">Sistemas em movimento precisam de direção. Vamos conectar seus dados à minha estratégia.</p>
+                    <button class="px-12 py-6 bg-white text-space-950 rounded-full font-display font-bold text-lg hover:bg-space-accent hover:text-white transition-all hover:scale-105 active:scale-95 shadow-[0_0_50px_rgba(255,255,255,0.2)]">
+                        Initialize Mission
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="py-20 px-10 lg:px-24 border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
+            <div class="flex items-center gap-6">
+                <div class="text-[40px] text-space-highlight/20 logo-glow">
+                    <iconify-icon icon="solar:command-bold-duotone"></iconify-icon>
+                </div>
+                <p class="text-[10px] font-mono text-space-highlight/40 uppercase tracking-[0.4em]">Ricardo Filgueiras <br> Engineering Portfolio 2024</p>
+            </div>
+
+            <div class="flex gap-4">
+                <a href="#" class="w-12 h-12 glass-strata rounded-full flex items-center justify-center text-xl text-space-highlight/60 hover:text-white transition-all"><iconify-icon icon="fe:github"></iconify-icon></a>
+                <a href="#" class="w-12 h-12 glass-strata rounded-full flex items-center justify-center text-xl text-space-highlight/60 hover:text-white transition-all"><iconify-icon icon="fe:linkedin"></iconify-icon></a>
+                <a href="#" class="w-12 h-12 glass-strata rounded-full flex items-center justify-center text-xl text-space-highlight/60 hover:text-white transition-all"><iconify-icon icon="fe:youtube"></iconify-icon></a>
+            </div>
+
+            <p class="text-[9px] font-mono text-space-highlight/20 uppercase tracking-widest">Architected for clarity and motion</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // HEADER SCROLL EFFECT
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('bg-space-950/80', 'backdrop-blur-md', 'py-4', 'border-b', 'border-white/5');
+                header.classList.remove('py-6');
+            } else {
+                header.classList.remove('bg-space-950/80', 'backdrop-blur-md', 'py-4', 'border-b', 'border-white/5');
+                header.classList.add('py-6');
+            }
+        });
+
+        // REVEAL ON SCROLL
+        const options = { threshold: 0.15 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, options);
+
+        document.querySelectorAll('.reveal-layer').forEach(el => observer.observe(el));
+
+        // PARALLAX EFFECT FOR STRATA MOUSE MOVE
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            document.querySelector('.layer-1').style.transform = `translate(${x}px, ${y}px)`;
+            document.querySelector('.layer-2').style.transform = `translate(${-x/2}px, ${-y/2}px)`;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Design System v5 — Ricardo Filgueiras</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        void: '#070A14',
+                        strata: {
+                            space: '#0B1220',
+                            atmos: '#121A2B',
+                            crust: '#1A2438',
+                            accent: '#3B82F6',
+                            glow: '#60A5FA',
+                            nebula: '#8B5CF6',
+                        }
+                    },
+                    animation: {
+                        'orbit': 'orbit 20s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'wave-flow': 'wave 25s linear infinite',
+                        'beam-x': 'beam-x 3s linear infinite',
+                    },
+                    keyframes: {
+                        orbit: {
+                            '0%': { transform: 'rotate(0deg) translateX(80px) rotate(0deg)' },
+                            '100%': { transform: 'rotate(360deg) translateX(80px) rotate(-360deg)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        wave: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' }
+                        },
+                        'beam-x': {
+                            '0%': { transform: 'translateX(-100%)', opacity: 0 },
+                            '50%': { opacity: 1 },
+                            '100%': { transform: 'translateX(100%)', opacity: 0 }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* BASE STYLES */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #070A14;
+            color: #E6EDF7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* COMPLEX BACKGROUND SYSTEM */
+        .bg-system {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 10%, #121A2B 0%, #070A14 70%);
+        }
+
+        /* AURORA STRATA */
+        .aurora {
+            position: absolute;
+            width: 200%;
+            height: 100vh;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.05), rgba(139, 92, 246, 0.05), transparent);
+            filter: blur(100px);
+            animation: wave-flow 30s linear infinite;
+        }
+
+        /* ISOMETRIC STACK COMPONENT */
+        .isometric-container {
+            perspective: 1000px;
+            transform-style: preserve-3d;
+        }
+
+        .iso-layer {
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: rotateX(50deg) rotateZ(-30deg) translateY(var(--y-off, 0px)) translateZ(var(--z-off, 0px));
+            box-shadow: -20px 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .isometric-container:hover .iso-layer {
+            --z-off: 40px;
+            filter: brightness(1.2);
+        }
+
+        .iso-layer-top { --z-off: 80px; background: rgba(59, 130, 246, 0.8); }
+        .iso-layer-mid { --z-off: 40px; background: rgba(59, 130, 246, 0.4); }
+        .iso-layer-base { --z-off: 0px; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(255,255,255,0.1); }
+
+        /* TRANSITION BRIDGE */
+        .strata-bridge {
+            height: 300px;
+            margin-top: -150px;
+            position: relative;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        /* REVEAL ON SCROLL */
+        .descent-reveal {
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .descent-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ORBITING NODES */
+        .orbit-node {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #3B82F6;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #3B82F6;
+            animation: orbit 15s linear infinite;
+        }
+
+        /* CUSTOM NAVIGATION */
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: #3B82F6;
+            transform: translateX(-101%);
+            transition: transform 0.3s ease;
+        }
+        .nav-link:hover::after {
+            transform: translateX(0);
+        }
+
+        /* SCROLL BAR */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #070A14; }
+        ::-webkit-scrollbar-thumb { background: #1A2438; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3B82F6; }
+    </style>
+</head>
+
+<body class="selection:bg-strata-accent/30">
+
+    <div class="bg-system">
+        <div class="aurora" style="top: 10%"></div>
+        <div class="aurora" style="top: 40%; animation-direction: reverse;"></div>
+    </div>
+
+    <!-- STAR FIELD -->
+    <div id="star-field" class="fixed inset-0 pointer-events-none opacity-30"></div>
+
+    <!-- NAVIGATION -->
+    <header class="fixed top-0 left-0 w-full z-[100] px-8 py-6 transition-all duration-500" id="header">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3 group cursor-pointer">
+                <div class="w-10 h-10 bg-strata-accent rounded-xl flex items-center justify-center text-white shadow-[0_0_20px_rgba(59,130,246,0.5)] group-hover:scale-110 transition-transform">
+                    <iconify-icon icon="solar:planet-bold-duotone" class="text-2xl"></iconify-icon>
+                </div>
+                <div>
+                    <span class="font-display font-black text-xl tracking-tighter uppercase">RF<span class="text-strata-accent">.ATMOS</span></span>
+                    <span class="block text-[8px] font-mono text-strata-glow/40 uppercase tracking-[0.4em] leading-none">Design System v5.0</span>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-10 text-[10px] font-mono uppercase tracking-[0.3em] text-strata-glow/50">
+                <a href="#hero" class="nav-link hover:text-white transition-colors">Stratosphere</a>
+                <a href="#architecture" class="nav-link hover:text-white transition-colors">Atmosphere</a>
+                <a href="#projects" class="nav-link hover:text-white transition-colors">Surface</a>
+            </nav>
+
+            <button class="px-6 py-3 bg-white/5 border border-white/10 rounded-full text-[10px] font-mono uppercase tracking-widest text-white hover:bg-strata-accent hover:border-strata-accent transition-all">
+                Establish Orbit
+            </button>
+        </div>
+    </header>
+
+    <main>
+        
+        <!-- SECTION 1: HERO (STRATOSPHERE) -->
+        <section id="hero" class="min-h-screen flex flex-col justify-center items-center px-8 relative overflow-hidden">
+            <div class="relative z-10 text-center">
+                <div class="descent-reveal opacity-100 transform-none">
+                    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-strata-accent/10 border border-strata-accent/20 text-[9px] font-mono text-strata-accent uppercase tracking-[0.3em] mb-12">
+                        <span class="w-1.5 h-1.5 rounded-full bg-strata-accent animate-ping"></span>
+                        High Altitude Operations
+                    </span>
+                    
+                    <h1 class="font-display text-7xl md:text-[9rem] font-black tracking-tighter leading-[0.8] mb-12 text-white">
+                        Infinite <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-strata-accent to-strata-nebula">Dimensions</span>
+                    </h1>
+
+                    <p class="text-lg md:text-2xl text-strata-glow/40 max-w-2xl mx-auto font-light leading-relaxed mb-16">
+                        Transcendendo a interface tradicional através de camadas de <span class="text-white font-medium">Design Sistêmico</span> e <span class="text-white font-medium">Fluxo de Dados Atmosférico</span>.
+                    </p>
+
+                    <div class="flex flex-col items-center gap-4">
+                        <iconify-icon icon="solar:alt-arrow-down-linear" class="text-strata-accent text-3xl animate-bounce"></iconify-icon>
+                        <span class="text-[9px] font-mono text-strata-glow/20 uppercase tracking-[0.5em]">Begin Descent</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DECORATIVE PLANET (img1 influence) -->
+            <div class="absolute -bottom-40 right-[-10%] w-[50vw] h-[50vw] bg-strata-accent/5 rounded-full filter blur-[100px] pointer-events-none"></div>
+        </section>
+
+        <!-- TRANSITION BRIDGE -->
+        <div class="strata-bridge">
+            <svg width="100%" height="300" viewBox="0 0 1440 300" preserveAspectRatio="none">
+                <path d="M0,100 C480,300 960,0 1440,100 L1440,300 L0,300 Z" fill="#0B1220" opacity="0.5"></path>
+                <path d="M0,150 C480,350 960,50 1440,150 L1440,300 L0,300 Z" fill="#121A2B"></path>
+            </svg>
+        </div>
+
+        <!-- SECTION 2: ARCHITECTURE (ATMOSPHERE - isometric influence from img2) -->
+        <section id="architecture" class="py-40 bg-strata-atmos relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+                <div class="descent-reveal">
+                    <h2 class="text-[11px] font-mono text-strata-accent uppercase tracking-[0.8em] mb-6">01 / Architecture</h2>
+                    <h3 class="text-5xl font-display font-black text-white mb-10">The Stack Strata</h3>
+                    <p class="text-strata-glow/40 text-lg leading-relaxed mb-12">
+                        Como ilustrado nas camadas atmosféricas, cada nível da nossa stack é construído sobre fundações sólidas, evoluindo de tokens fundamentais para interfaces inteligentes.
+                    </p>
+                    
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-4 group">
+                            <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-strata-accent group-hover:bg-strata-accent group-hover:text-white transition-all">
+                                <iconify-icon icon="solar:database-bold-duotone"></iconify-icon>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-white uppercase text-xs tracking-widest mb-1">Foundations</h5>
+                                <p class="text-strata-glow/30 text-xs">Onde o dado nasce (Python, SQL, Pipelines).</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4 group">
+                            <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-strata-accent group-hover:bg-strata-accent group-hover:text-white transition-all">
+                                <iconify-icon icon="solar:programming-bold-duotone"></iconify-icon>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-white uppercase text-xs tracking-widest mb-1">Semantic Logic</h5>
+                                <p class="text-strata-glow/30 text-xs">Transformação e inteligência (AI Agents, Spark).</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ISOMETRIC COMPONENT -->
+                <div class="isometric-container relative h-[500px] flex justify-center items-center descent-reveal">
+                    <div class="iso-layer iso-layer-top w-64 h-64 rounded-3xl flex flex-col items-center justify-center text-white backdrop-blur-md">
+                         <iconify-icon icon="solar:user-bold-duotone" class="text-4xl mb-2"></iconify-icon>
+                         <span class="text-[10px] font-mono uppercase tracking-widest">User Interface</span>
+                    </div>
+                    <div class="iso-layer iso-layer-mid w-64 h-64 rounded-3xl absolute flex flex-col items-center justify-center text-white/50 border border-white/5">
+                         <iconify-icon icon="solar:cpu-bold-duotone" class="text-4xl mb-2"></iconify-icon>
+                         <span class="text-[10px] font-mono uppercase tracking-widest">Business Logic</span>
+                    </div>
+                    <div class="iso-layer iso-layer-base w-64 h-64 rounded-3xl absolute flex flex-col items-center justify-center text-white/20">
+                         <iconify-icon icon="solar:database-bold-duotone" class="text-4xl mb-2"></iconify-icon>
+                         <span class="text-[10px] font-mono uppercase tracking-widest">Data Foundation</span>
+                    </div>
+                    
+                    <!-- CONNECIONS (SVG) -->
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 500 500">
+                         <line x1="250" y1="200" x2="250" y2="400" stroke="#3B82F6" stroke-width="1" stroke-dasharray="5,5" opacity="0.3"></line>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: PROJECTS (THE UNIVERSE - img3 influence) -->
+        <section id="projects" class="py-40 bg-void relative">
+            <div class="max-w-7xl mx-auto px-8">
+                <div class="text-center mb-32 descent-reveal">
+                    <h2 class="text-[11px] font-mono text-strata-accent uppercase tracking-[0.8em] mb-6">02 / Ecosystem</h2>
+                    <h3 class="text-6xl font-display font-black text-white">Project Universe</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <!-- Project Card 1 (Orbital nodes) -->
+                    <div class="relative group descent-reveal" style="transition-delay: 100ms;">
+                        <div class="absolute -top-4 -left-4 w-24 h-24 bg-strata-accent/10 rounded-full filter blur-2xl group-hover:bg-strata-accent/20 transition-all"></div>
+                        <div class="relative bg-strata-crust/50 border border-white/5 p-12 rounded-[40px] backdrop-blur-xl overflow-hidden group-hover:border-strata-accent/30 transition-all h-full">
+                            <!-- Orbiting node -->
+                            <div class="orbit-node"></div>
+                            
+                            <h4 class="text-3xl font-display font-bold mb-6 text-white leading-none">Data Analytics</h4>
+                            <p class="text-strata-glow/30 text-sm leading-relaxed mb-10">
+                                Clientes & Business Intelligence transformados em decisões de alto impacto.
+                            </p>
+                            
+                            <div class="space-y-4 mb-12">
+                                <div class="flex items-center gap-3 text-[10px] font-mono text-strata-accent">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-strata-accent"></span>
+                                    CUSTOMER SEGMENTATION
+                                </div>
+                                <div class="flex items-center gap-3 text-[10px] font-mono text-strata-glow/40">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>
+                                    BI DASHBOARDS
+                                </div>
+                            </div>
+
+                            <button class="w-full py-4 border border-white/5 rounded-2xl text-[10px] font-mono uppercase tracking-widest hover:bg-white hover:text-void transition-all">
+                                Explore Data
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 2 (Engineering) -->
+                    <div class="relative group descent-reveal" style="transition-delay: 200ms;">
+                         <div class="relative bg-strata-crust/50 border border-white/5 p-12 rounded-[40px] backdrop-blur-xl overflow-hidden hover:border-strata-glow/30 transition-all h-full">
+                            <iconify-icon icon="solar:settings-bold-duotone" class="text-4xl text-strata-glow mb-8"></iconify-icon>
+                            <h4 class="text-3xl font-display font-bold mb-6 text-white leading-none">Pipelines</h4>
+                            <p class="text-strata-glow/30 text-sm leading-relaxed mb-10">
+                                Orquestração resiliente com Spark, Airflow e Trino.
+                            </p>
+                             <div class="h-2 w-full bg-white/5 rounded-full overflow-hidden mb-12">
+                                <div class="h-full w-1/2 bg-strata-glow animate-beam-x"></div>
+                            </div>
+                            <button class="w-full py-4 border border-white/5 rounded-2xl text-[10px] font-mono uppercase tracking-widest hover:bg-strata-glow hover:text-void transition-all">
+                                Build Architecture
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 3 (AI) -->
+                    <div class="relative group descent-reveal" style="transition-delay: 300ms;">
+                        <div class="relative bg-strata-accent p-12 rounded-[40px] overflow-hidden transition-all h-full shadow-[0_20px_60px_rgba(59,130,246,0.3)]">
+                            <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full translate-x-32 -translate-y-32"></div>
+                             <h4 class="text-3xl font-display font-bold mb-6 text-white leading-none">AI Agents</h4>
+                            <p class="text-white/70 text-sm leading-relaxed mb-10">
+                                Automação inteligente e integração LLM para escala infinita.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-12">
+                                <span class="px-3 py-1 bg-white/20 rounded-full text-[9px] font-mono text-white">LLM OPS</span>
+                                <span class="px-3 py-1 bg-white/20 rounded-full text-[9px] font-mono text-white">GEN AI</span>
+                                <span class="px-3 py-1 bg-white/20 rounded-full text-[9px] font-mono text-white">AUTONOMOUS</span>
+                            </div>
+                            <button class="w-full py-4 bg-void text-white rounded-2xl text-[10px] font-mono uppercase tracking-widest hover:scale-105 transition-all">
+                                Launch Agents
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- GROUND INDICATOR (img3 influence) -->
+            <div class="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+        </section>
+
+        <!-- CTA: FINAL CONNECTION -->
+        <section class="py-40 px-8">
+            <div class="max-w-4xl mx-auto glass-atmos rounded-[60px] p-24 text-center border border-white/5 relative overflow-hidden group">
+                <div class="absolute inset-0 bg-gradient-to-tr from-strata-accent/5 to-transparent"></div>
+                <h3 class="text-5xl md:text-7xl font-display font-black mb-10 text-white leading-none">The Descent is <br> Complete.</h3>
+                <p class="text-strata-glow/40 text-xl mb-12">Onde seu próximo grande sistema começa?</p>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <button class="px-12 py-6 bg-white text-void rounded-full font-display font-bold text-lg hover:scale-110 transition-transform">Initialize Contact</button>
+                    <button class="px-12 py-6 border border-white/20 text-white rounded-full font-display font-bold text-lg hover:bg-white/5 transition-all">View Docs</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="py-20 px-8 border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12 text-center md:text-left">
+            <div>
+                 <span class="font-display font-black text-2xl tracking-tighter uppercase">RF<span class="text-strata-accent">.ATMOS</span></span>
+                 <p class="text-[9px] font-mono text-strata-glow/20 uppercase tracking-[0.4em] mt-2">Ricardo Filgueiras · 2024</p>
+            </div>
+            <div class="text-[9px] font-mono text-strata-glow/20 uppercase tracking-[0.2em] max-w-xs leading-relaxed">
+                Design System v5.0 inspirado em camadas atmosféricas e orquestração planetária de dados.
+            </div>
+            <div class="flex gap-4">
+                 <a href="#" class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center text-strata-glow/40 hover:text-white hover:bg-white/10 transition-all"><iconify-icon icon="fe:github"></iconify-icon></a>
+                 <a href="#" class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center text-strata-glow/40 hover:text-white hover:bg-white/10 transition-all"><iconify-icon icon="fe:linkedin"></iconify-icon></a>
+                 <a href="#" class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center text-strata-glow/40 hover:text-white hover:bg-white/10 transition-all"><iconify-icon icon="fe:youtube"></iconify-icon></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // STAR FIELD GENERATION
+        const starField = document.getElementById('star-field');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.style.position = 'absolute';
+            star.style.width = Math.random() * 2 + 'px';
+            star.style.height = star.style.width;
+            star.style.backgroundColor = '#fff';
+            star.style.borderRadius = '50%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.opacity = Math.random();
+            starField.appendChild(star);
+        }
+
+        // DESCENT REVEAL (Intersection Observer)
+        const observerOptions = { threshold: 0.15 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.descent-reveal').forEach(el => observer.observe(el));
+
+        // HEADER SCROLL
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('bg-void/80', 'backdrop-blur-lg', 'py-4', 'border-b', 'border-white/5');
+                header.classList.remove('py-6');
+            } else {
+                header.classList.remove('bg-void/80', 'backdrop-blur-lg', 'py-4', 'border-b', 'border-white/5');
+                header.classList.add('py-6');
+            }
+        });
+
+        // MOUSE MOVE PARALLAX
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 40;
+            const y = (e.clientY / window.innerHeight - 0.5) * 40;
+            document.querySelectorAll('.aurora').forEach((el, i) => {
+                el.style.transform = `translate(${x * (i+1)}px, ${y * (i+1)}px)`;
+            });
+        });
+    </script>
+</body>
+</html>

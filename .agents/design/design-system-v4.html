@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Design System v4 — Ricardo Filgueiras</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        'bg-primary': '#0F172A',
+                        'bg-secondary': '#111827',
+                        'surface': '#1F2933',
+                        'border': '#2D3748',
+                        'accent': '#3B82F6',
+                        'text-primary': '#E5E7EB',
+                        'text-secondary': '#9CA3AF',
+                        'text-muted': '#6B7280',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* BASE STYLES */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A;
+            color: #E5E7EB;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* CARD SYSTEM */
+        .card-solid {
+            background-color: #1F2933;
+            border: 1px solid #2D3748;
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.2s ease;
+        }
+
+        .card-solid:hover {
+            transform: translateY(-2px);
+            border-color: #3B82F6;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* TECH BADGES */
+        .badge-tech {
+            background-color: #111827;
+            border: 1px solid #2D3748;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-family: 'JetBrains Mono', monospace;
+            color: #9CA3AF;
+            letter-spacing: 0.02em;
+        }
+
+        /* PROCESS DIAGRAM */
+        .diagram-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #3B82F6;
+        }
+
+        .diagram-node {
+            background: #111827;
+            border: 1px solid #2D3748;
+            padding: 8px 12px;
+            border-radius: 4px;
+            color: #E5E7EB;
+        }
+
+        /* CUSTOM SCROLLBAR */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #0F172A; }
+        ::-webkit-scrollbar-thumb {
+            background: #2D3748;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: #3B82F6; }
+
+        /* NAV STYLES */
+        nav {
+            backdrop-filter: blur(12px);
+            background: rgba(15, 23, 42, 0.8);
+            border-bottom: 1px solid rgba(45, 55, 72, 0.5);
+        }
+
+        /* BUTTONS */
+        .btn-primary {
+            background-color: #3B82F6;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        .btn-primary:hover {
+            background-color: #2563EB;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            border: 1px solid #2D3748;
+            color: #E5E7EB;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        .btn-secondary:hover {
+            background-color: #111827;
+        }
+    </style>
+</head>
+
+<body class="selection:bg-accent/30 selection:text-white">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 left-0 right-0 z-50">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-accent rounded flex items-center justify-center text-white font-bold">R</div>
+                <span class="font-bold tracking-tight text-lg">Ricardo Filgueiras</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-text-secondary">
+                <a href="#about" class="hover:text-text-primary transition-colors">Sobre</a>
+                <a href="#projects" class="hover:text-text-primary transition-colors">Projetos</a>
+                <a href="#stack" class="hover:text-text-primary transition-colors">Stack</a>
+                <a href="mailto:ricardo@example.com" class="btn-primary ml-4">Contato</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-6">
+        
+        <!-- HERO SECTION -->
+        <section id="about" class="pt-48 pb-32">
+            <div class="max-w-3xl">
+                <span class="text-accent font-mono text-xs uppercase tracking-widest mb-4 block">Especialista em IA & Dados</span>
+                <h1 class="text-5xl md:text-6xl font-bold text-text-primary mb-6 leading-tight">
+                    Transformando dados brutos em <span class="text-accent">soluções de engenharia</span>.
+                </h1>
+                <p class="text-xl text-text-secondary mb-10 leading-relaxed">
+                    Arquiteto de sistemas focado em escalabilidade, automação inteligente e pipelines de dados de alta performance. De dashboards estratégicos a agentes de IA autônomos.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#projects" class="btn-primary">Ver Projetos</a>
+                    <a href="#stack" class="btn-secondary">Technical Stack</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- AUTHORITY INDICATORS (Stats) -->
+        <section class="border-y border-border !py-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <span class="block text-3xl font-bold text-text-primary">+15</span>
+                    <span class="text-sm text-text-muted uppercase tracking-wider font-mono">Pipelines built</span>
+                </div>
+                <div>
+                    <span class="block text-3xl font-bold text-text-primary">05</span>
+                    <span class="text-sm text-text-muted uppercase tracking-wider font-mono">AI Agents deployed</span>
+                </div>
+                <div>
+                    <span class="block text-3xl font-bold text-text-primary">10+</span>
+                    <span class="text-sm text-text-muted uppercase tracking-wider font-mono">Dashboards BI</span>
+                </div>
+                <div>
+                    <span class="block text-3xl font-bold text-text-primary">24/7</span>
+                    <span class="text-sm text-text-muted uppercase tracking-wider font-mono">Automated Workflows</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects">
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold text-text-primary mb-4">Projetos Estratégicos</h2>
+                <p class="text-text-secondary">Uma seleção de sistemas desenvolvidos para resolver problemas reais de negócio.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Category 1: Analytics -->
+                <div class="card-solid">
+                    <div class="flex justify-between items-start mb-6">
+                        <iconify-icon icon="solar:chart-2-bold-duotone" class="text-3xl text-accent"></iconify-icon>
+                        <span class="text-[10px] font-mono text-text-muted uppercase">Segment / 01</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-text-primary mb-3">Análise de Dados & Science</h3>
+                    <p class="text-text-secondary text-sm mb-6 leading-relaxed">
+                        Projetos voltados à exploração e modelagem de dados para geração de insights estratégicos. Foco em transformar dados brutos em informação útil.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="badge-tech">Python</span>
+                        <span class="badge-tech">Clustering</span>
+                        <span class="badge-tech">Pandas</span>
+                    </div>
+                    <div class="pt-6 border-t border-border flex justify-between items-center group cursor-pointer">
+                        <span class="text-sm font-medium text-text-primary group-hover:text-accent transition-colors">Ver repositórios</span>
+                        <iconify-icon icon="solar:arrow-right-linear" class="text-text-muted group-hover:translate-x-1 group-hover:text-accent transition-all"></iconify-icon>
+                    </div>
+                </div>
+
+                <!-- Category 2: Engineering (With Process Diagram) -->
+                <div class="card-solid">
+                    <div class="flex justify-between items-start mb-6">
+                        <iconify-icon icon="solar:settings-bold-duotone" class="text-3xl text-accent"></iconify-icon>
+                        <span class="text-[10px] font-mono text-text-muted uppercase">Segment / 03</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-text-primary mb-3">Engenharia de Dados & Pipelines</h3>
+                    <p class="text-text-secondary text-sm mb-6 leading-relaxed">
+                        Construção de pipelines, orquestração de workflows e arquitetura Spark/Airflow para sistemas resilientes.
+                    </p>
+                    
+                    <!-- Diagram Guideline Implementation -->
+                    <div class="diagram-container mb-8 p-3 bg-bg-secondary rounded border border-border/50">
+                        <div class="diagram-node">Source</div>
+                        <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                        <div class="diagram-node">Pipeline</div>
+                        <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                        <div class="diagram-node">Target</div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="badge-tech">Airflow</span>
+                        <span class="badge-tech">Spark</span>
+                        <span class="badge-tech">Trino</span>
+                    </div>
+                    <div class="pt-6 border-t border-border flex justify-between items-center group cursor-pointer">
+                        <span class="text-sm font-medium text-text-primary group-hover:text-accent transition-colors">Ver repositórios</span>
+                        <iconify-icon icon="solar:arrow-right-linear" class="text-text-muted group-hover:translate-x-1 group-hover:text-accent transition-all"></iconify-icon>
+                    </div>
+                </div>
+
+                <!-- Category 3: AI -->
+                <div class="card-solid">
+                    <div class="flex justify-between items-start mb-6">
+                        <iconify-icon icon="solar:cpu-bold-duotone" class="text-3xl text-accent"></iconify-icon>
+                        <span class="text-[10px] font-mono text-text-muted uppercase">Segment / 04</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-text-primary mb-3">Inteligência Artificial & Automação</h3>
+                    <p class="text-text-secondary text-sm mb-6 leading-relaxed">
+                        Agentes inteligentes e processamento automatizado utilizando modelos modernos de IA para ganho de escala.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="badge-tech">LLM</span>
+                        <span class="badge-tech">Agents</span>
+                        <span class="badge-tech">Automation</span>
+                    </div>
+                    <div class="pt-6 border-t border-border flex justify-between items-center group cursor-pointer">
+                        <span class="text-sm font-medium text-text-primary group-hover:text-accent transition-colors">Ver repositórios</span>
+                        <iconify-icon icon="solar:arrow-right-linear" class="text-text-muted group-hover:translate-x-1 group-hover:text-accent transition-all"></iconify-icon>
+                    </div>
+                </div>
+
+                <!-- Category 4: Web -->
+                <div class="card-solid">
+                    <div class="flex justify-between items-start mb-6">
+                        <iconify-icon icon="solar:globus-bold-duotone" class="text-3xl text-accent"></iconify-icon>
+                        <span class="text-[10px] font-mono text-text-muted uppercase">Segment / 05</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-text-primary mb-3">Desenvolvimento Web & Backend</h3>
+                    <p class="text-text-secondary text-sm mb-6 leading-relaxed">
+                        Construção de aplicações robustas com Django, Docker e APIs escaláveis. Foco em organização e deploy.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="badge-tech">Django</span>
+                        <span class="badge-tech">Docker</span>
+                        <span class="badge-tech">Backend</span>
+                    </div>
+                    <div class="pt-6 border-t border-border flex justify-between items-center group cursor-pointer">
+                        <span class="text-sm font-medium text-text-primary group-hover:text-accent transition-colors">Ver repositórios</span>
+                        <iconify-icon icon="solar:arrow-right-linear" class="text-text-muted group-hover:translate-x-1 group-hover:text-accent transition-all"></iconify-icon>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DIVIDER MOTIVATIONAL -->
+        <section class="text-center py-20 border-t border-border">
+            <span class="text-text-muted italic text-lg whitespace-nowrap overflow-hidden">
+                "Dados não estruturados não escalam. Engenharia de excelência é a base de toda decisão estratégica."
+            </span>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-bg-secondary py-20 px-6 border-t border-border">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+            <div>
+                <p class="font-bold text-lg mb-2">Ricardo Filgueiras</p>
+                <p class="text-text-secondary text-sm">Portfolio Técnico & Engenharia de Dados</p>
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="text-2xl text-text-muted hover:text-accent transition-colors"><iconify-icon icon="fe:github"></iconify-icon></a>
+                <a href="#" class="text-2xl text-text-muted hover:text-accent transition-colors"><iconify-icon icon="fe:linkedin"></iconify-icon></a>
+                <a href="#" class="text-2xl text-text-muted hover:text-accent transition-colors"><iconify-icon icon="fe:youtube"></iconify-icon></a>
+            </div>
+            <p class="text-xs text-text-muted font-mono uppercase tracking-widest">© 2024 · All Systems Resilient</p>
+        </div>
+    </footer>
+
+</body>
+</html>
