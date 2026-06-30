@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f0eee9}
+.dv-turn{padding:40px 44px 32px;border-bottom:1px solid rgba(0,0,0,.08);scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}
+.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#1a1a1a;color:#fff;border-radius:4px;text-decoration:none}
+.dv-tname{font:600 13px/1.2 system-ui,sans-serif;color:#1a1a1a}
+.dv-opts{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}
+.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(0,0,0,.08);color:#1a1a1a;border-radius:5px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 system-ui,sans-serif;color:rgba(0,0,0,.55)}
+.dv-card{max-width:100%;border:1px solid rgba(0,0,0,.1);border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,.1);overflow:hidden}
+.dv-opt:target .dv-oid{background:#2a78d6;color:#fff}
+.dv-next{margin:22px 0 0;font:12px/1.5 system-ui,sans-serif;color:rgba(0,0,0,.5)}
+</style>
+</helmet>
+
+<section class="dv-turn" id="t1">
+<div class="dv-thd">
+  <a class="dv-tid" href="#t1">1</a>
+  <span class="dv-tname">Três direções — composição do hero + estrutura geral</span>
+</div>
+<div class="dv-opts">
+
+<!-- ══════════════════════════════════════════
+  1a  COLOSSO — tipo esq / busto dir / terracota
+══════════════════════════════════════════════ -->
+<div class="dv-opt" id="1a">
+<div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Colosso — tipo esq, busto dir, terracota escuro</div>
+<div class="dv-card" style="width:440px">
+
+  <!-- NAV -->
+  <div style="height:36px;background:#171210;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid rgba(255,255,255,0.04)">
+    <span style="font-family:'Caveat',cursive;font-size:16px;font-weight:700;color:#C0523A">RF.</span>
+    <div style="display:flex;gap:11px;align-items:center">
+      <div style="height:4px;width:50px;background:rgba(255,255,255,0.07);border-radius:2px"></div>
+      <div style="height:4px;width:44px;background:rgba(255,255,255,0.07);border-radius:2px"></div>
+      <div style="height:4px;width:38px;background:rgba(255,255,255,0.07);border-radius:2px"></div>
+      <div style="height:4px;width:44px;background:rgba(255,255,255,0.07);border-radius:2px"></div>
+    </div>
+    <div style="padding:4px 10px;border:1px solid rgba(192,82,58,0.55);font-family:'Caveat',cursive;font-size:9px;color:#C0523A">Contato</div>
+  </div>
+
+  <!-- HERO: tipo esquerda + busto direita (composição assimétrica) -->
+  <div style="background:#0f0c0a;height:284px;display:flex;position:relative;overflow:hidden">
+    <div style="width:55%;padding:22px 18px;display:flex;flex-direction:column;justify-content:center">
+      <div style="height:5px;width:54px;background:rgba(192,82,58,0.25);border-radius:1px;margin-bottom:13px"></div>
+      <div style="font-family:'Caveat',cursive;font-size:47px;font-weight:700;color:#ede5de;line-height:0.87;margin-bottom:14px">ENGENHARIA<br>QUE NÃO<br>SAI DE<br>MODA.</div>
+      <div style="height:4px;width:75%;background:rgba(255,255,255,0.06);border-radius:1px;margin-bottom:3px"></div>
+      <div style="height:4px;width:57%;background:rgba(255,255,255,0.06);border-radius:1px;margin-bottom:14px"></div>
+      <div style="display:flex;gap:7px">
+        <div style="padding:5px 13px;background:#C0523A;font-family:'Caveat',cursive;font-size:10px;color:#fff">Ver projetos →</div>
+        <div style="padding:5px 11px;border:1px solid rgba(255,255,255,0.1);font-family:'Caveat',cursive;font-size:10px;color:rgba(255,255,255,0.32)">YouTube</div>
+      </div>
+    </div>
+    <!-- busto direita com luz dramática -->
+    <div style="flex:1;position:relative;background:linear-gradient(150deg,#1c1107,#301c0d);display:flex;align-items:flex-end;justify-content:center;overflow:hidden">
+      <div style="position:absolute;top:10%;left:50%;transform:translateX(-50%);width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(192,82,58,0.25),transparent 65%);pointer-events:none"></div>
+      <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg" style="width:158px;height:auto;color:#C0523A;opacity:0.88">
+        <ellipse cx="50" cy="40" rx="30" ry="34" fill="currentColor"></ellipse>
+        <path d="M43 72 L43 89 L57 89 L57 72 Z" fill="currentColor"></path>
+        <path d="M10 108 Q50 87 90 108 L94 120 L6 120 Z" fill="currentColor"></path>
+      </svg>
+      <div style="position:absolute;top:9px;right:10px;font-family:'Caveat',cursive;font-size:8px;color:rgba(192,82,58,0.45);text-align:right;line-height:1.5">Three.js<br>3D interativo</div>
+    </div>
+  </div>
+
+  <!-- 02 RESOLVO: 4 colunas finas com divisor 1px -->
+  <div style="background:#0b0908;padding:16px">
+    <div style="font-family:'Caveat',cursive;font-size:7px;letter-spacing:2.5px;color:rgba(192,82,58,0.45);margin-bottom:8px;text-transform:uppercase">02 — O que eu resolvo</div>
+    <div style="font-family:'Caveat',cursive;font-size:21px;font-weight:700;color:#ede5de;margin-bottom:12px;line-height:1">CAPACIDADES</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1px;background:rgba(255,255,255,0.04)">
+      <div style="background:#0f0c0a;padding:9px 8px">
+        <div style="font-family:'Caveat',cursive;font-size:7px;color:#C0523A;margin-bottom:4px">01</div>
+        <div style="font-family:'Caveat',cursive;font-size:11px;font-weight:700;color:#ede5de;line-height:1.1;margin-bottom:5px">PIPELINE<br>DADOS</div>
+        <div style="height:3px;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+        <div style="height:3px;width:80%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+        <div style="height:3px;width:60%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:7px"></div>
+        <div style="font-family:'Caveat',cursive;font-size:7px;color:rgba(192,82,58,0.5)">→ projetos</div>
+      </div>
+      <div style="background:#0f0c0a;padding:9px 8px">
+        <div style="font-family:'Caveat',cursive;font-size:7px;color:#C0523A;margin-bottom:4px">02</div>
+        <div style="font-family:'Caveat',cursive;font-size:11px;font-weight:700;color:#ede5de;line-height:1.1;margin-bottom:5px">AUTOMAÇÃO<br>IA</div>
+        <div style="height:3px;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+        <div style="height:3px;width:75%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+        <div style="height:3px;width:55%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:7px"></div>
+        <div style="font-family:'Caveat',cursive;font-size:7px;color:rgba(192,82,58,0.5)">→ projetos</div>
+      </div>
+      <div style="background:#0f0c0a;padding:9px 8px">
+        <div style="font-family:'Caveat',cursive;font-size:7px;color:#C0523A;margin-bottom:4px">03</div>
+        <div style="font-family:'Caveat',cursive;font-size:11px;font-weight:700;color:#ede5de;line-height:1.1;margin-bottom:5px">MULTI-<br>AGENTES</div>
+        <div style="height:3px;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+        <div style="height:3px;width:85%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+        <div style="height:3px;width:65%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:7px"></div>
+        <div style="font-family:'Caveat',cursive;font-size:7px;color:rgba(192,82,58,0.5)">→ projetos</div>
+      </div>
+      <div style="background:#0f0c0a;padding:9px 8px">
+        <div style="font-family:'Caveat',cursive;font-size:7px;color:#C0523A;margin-bottom:4px">04</div>
+        <div style="font-family:'Caveat',cursive;font-size:11px;font-weight:700;color:#ede5de;line-height:1.1;margin-bottom:5px">WEBAPP<br>DJANGO</div>
+        <div style="height:3px;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+        <div style="height:3px;width:70%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+        <div style="height:3px;width:90%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:7px"></div>
+        <div style="font-family:'Caveat',cursive;font-size:7px;color:rgba(192,82,58,0.5)">→ projetos</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 CASES: documento 3-colunas prob/sol/res -->
+  <div style="background:#070604;padding:14px 16px">
+    <div style="font-family:'Caveat',cursive;font-size:7px;letter-spacing:2.5px;color:rgba(192,82,58,0.45);margin-bottom:9px;text-transform:uppercase">03 — Projetos / Cases</div>
+    <div style="border:1px solid rgba(255,255,255,0.07);margin-bottom:7px">
+      <div style="padding:7px 11px;border-bottom:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;gap:9px">
+        <span style="font-family:'Caveat',cursive;font-size:7px;color:rgba(255,255,255,0.2)">projeto 01</span>
+        <span style="font-family:'Caveat',cursive;font-size:17px;font-weight:700;color:#ede5de">NOME DO CASE</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid rgba(255,255,255,0.05)">
+        <div style="padding:7px 9px;border-right:1px solid rgba(255,255,255,0.05)">
+          <div style="font-family:'Caveat',cursive;font-size:6px;color:#C0523A;margin-bottom:3px;letter-spacing:1.5px;text-transform:uppercase">Problema</div>
+          <div style="height:3px;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+          <div style="height:3px;width:75%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+          <div style="height:3px;width:85%;background:rgba(255,255,255,0.05);border-radius:1px"></div>
+        </div>
+        <div style="padding:7px 9px;border-right:1px solid rgba(255,255,255,0.05)">
+          <div style="font-family:'Caveat',cursive;font-size:6px;color:#C0523A;margin-bottom:3px;letter-spacing:1.5px;text-transform:uppercase">Solução</div>
+          <div style="height:3px;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+          <div style="height:3px;width:90%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+          <div style="height:3px;width:60%;background:rgba(255,255,255,0.05);border-radius:1px"></div>
+        </div>
+        <div style="padding:7px 9px">
+          <div style="font-family:'Caveat',cursive;font-size:6px;color:#C0523A;margin-bottom:3px;letter-spacing:1.5px;text-transform:uppercase">Resultado</div>
+          <div style="height:3px;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+          <div style="height:3px;width:70%;background:rgba(255,255,255,0.05);border-radius:1px"></div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 108px">
+        <div style="height:60px;background:#0a0807;border-right:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center">
+          <span style="font-family:'Caveat',cursive;font-size:8px;color:rgba(255,255,255,0.1)">[ prova visual ]</span>
+        </div>
+        <div style="padding:9px;display:flex;flex-direction:column;justify-content:center;gap:4px">
+          <div style="font-family:'Caveat',cursive;font-size:6px;color:rgba(255,255,255,0.2)">CTA de prova</div>
+          <div style="font-family:'Caveat',cursive;font-size:13px;font-weight:700;color:#C0523A">VER →</div>
+        </div>
+      </div>
+    </div>
+    <div style="border:1px solid rgba(255,255,255,0.04);height:44px;display:flex;align-items:center;padding:0 11px;gap:9px">
+      <span style="font-family:'Caveat',cursive;font-size:7px;color:rgba(255,255,255,0.16)">projeto 02</span>
+      <span style="font-family:'Caveat',cursive;font-size:14px;font-weight:700;color:rgba(237,229,222,0.38)">CASE 02…</span>
+      <span style="margin-left:auto;font-family:'Caveat',cursive;font-size:7px;color:rgba(192,82,58,0.35)">mesma estrutura ↓</span>
+    </div>
+  </div>
+
+  <!-- 04 CANAL -->
+  <div style="background:#0b0908;padding:14px 16px">
+    <div style="font-family:'Caveat',cursive;font-size:7px;letter-spacing:2.5px;color:rgba(192,82,58,0.45);margin-bottom:9px;text-transform:uppercase">04 — Canal / Conteúdo</div>
+    <div style="display:flex;gap:11px;align-items:flex-start">
+      <div style="flex:0 0 115px">
+        <div style="font-family:'Caveat',cursive;font-size:15px;font-weight:700;color:#ede5de;margin-bottom:5px;line-height:1">YOUTUBE<br>COMO PROVA</div>
+        <div style="height:3px;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+        <div style="height:3px;width:80%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:7px"></div>
+        <div style="font-family:'Caveat',cursive;font-size:7px;color:#C0523A">ver canal →</div>
+      </div>
+      <div style="flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px">
+        <div style="aspect-ratio:16/9;background:#1a1210;border:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center"><span style="font-family:'Caveat',cursive;font-size:11px;color:rgba(255,255,255,0.15)">▶</span></div>
+        <div style="aspect-ratio:16/9;background:#1a1210;border:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center"><span style="font-family:'Caveat',cursive;font-size:11px;color:rgba(255,255,255,0.15)">▶</span></div>
+        <div style="aspect-ratio:16/9;background:#1a1210;border:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center"><span style="font-family:'Caveat',cursive;font-size:11px;color:rgba(255,255,255,0.15)">▶</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 PESQUISA -->
+  <div style="background:#070604;padding:14px 16px">
+    <div style="font-family:'Caveat',cursive;font-size:7px;letter-spacing:2.5px;color:rgba(192,82,58,0.45);margin-bottom:8px;text-transform:uppercase">05 — Pesquisa Interativa</div>
+    <div style="font-family:'Caveat',cursive;font-size:15px;font-weight:700;color:#ede5de;margin-bottom:9px;line-height:1">3 PERGUNTAS</div>
+    <div style="display:flex;flex-direction:column;gap:5px;margin-bottom:9px">
+      <div style="padding:6px 9px;border:1px solid rgba(255,255,255,0.06);font-family:'Caveat',cursive;font-size:9px;color:rgba(255,255,255,0.22)">[ Pergunta 01 — opções A / B / C ]</div>
+      <div style="padding:6px 9px;border:1px solid rgba(255,255,255,0.06);font-family:'Caveat',cursive;font-size:9px;color:rgba(255,255,255,0.22)">[ Pergunta 02 — opções A / B ]</div>
+      <div style="padding:6px 9px;border:1px solid rgba(255,255,255,0.06);font-family:'Caveat',cursive;font-size:9px;color:rgba(255,255,255,0.22)">[ Pergunta 03 — texto livre ]</div>
+    </div>
+    <div style="padding:5px 16px;background:#C0523A;display:inline-block;font-family:'Caveat',cursive;font-size:9px;color:#fff">Enviar →</div>
+  </div>
+
+  <!-- 07 CONTATO -->
+  <div style="background:#0f0c0a;padding:20px 16px">
+    <div style="font-family:'Caveat',cursive;font-size:7px;letter-spacing:2.5px;color:rgba(192,82,58,0.45);margin-bottom:9px;text-transform:uppercase">07 — Contato / CTA</div>
+    <div style="font-family:'Caveat',cursive;font-size:34px;font-weight:700;color:#ede5de;line-height:0.87;margin-bottom:11px">VAMOS<br>CONSTRUIR<br>ALGO?</div>
+    <div style="height:4px;width:46%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:11px"></div>
+    <div style="padding:6px 16px;background:#C0523A;display:inline-block;font-family:'Caveat',cursive;font-size:9px;color:#fff;margin-bottom:11px">Entrar em contato →</div>
+    <div style="display:flex;gap:16px">
+      <span style="font-family:'Caveat',cursive;font-size:7px;color:rgba(255,255,255,0.18)">GitHub</span>
+      <span style="font-family:'Caveat',cursive;font-size:7px;color:rgba(255,255,255,0.18)">LinkedIn</span>
+      <span style="font-family:'Caveat',cursive;font-size:7px;color:rgba(255,255,255,0.18)">YouTube</span>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+  1b  CONVERGÊNCIA — canvas centrado, azul navy
+══════════════════════════════════════════════════ -->
+<div class="dv-opt" id="1b">
+<div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Convergência — canvas animado, tipo centrado, azul</div>
+<div class="dv-card" style="width:440px">
+
+  <!-- NAV -->
+  <div style="height:36px;background:#0a1020;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid rgba(255,255,255,0.04)">
+    <span style="font-family:'Caveat',cursive;font-size:16px;font-weight:700;color:#5ab4f5">RF.</span>
+    <div style="display:flex;gap:11px;align-items:center">
+      <div style="height:4px;width:50px;background:rgba(255,255,255,0.07);border-radius:2px"></div>
+      <div style="height:4px;width:44px;background:rgba(255,255,255,0.07);border-radius:2px"></div>
+      <div style="height:4px;width:38px;background:rgba(255,255,255,0.07);border-radius:2px"></div>
+      <div style="height:4px;width:44px;background:rgba(255,255,255,0.07);border-radius:2px"></div>
+    </div>
+    <div style="padding:4px 10px;border:1px solid rgba(90,180,245,0.42);font-family:'Caveat',cursive;font-size:9px;color:#5ab4f5">Contato</div>
+  </div>
+
+  <!-- HERO: full-bleed canvas + texto centrado -->
+  <div style="background:#070d1f;height:284px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(90,180,245,0.1),transparent 58%)"></div>
+    <!-- streams convergindo (SVG) -->
+    <svg width="440" height="284" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+      <line x1="55" y1="0" x2="220" y2="142" stroke="#5ab4f5" stroke-width="0.6" opacity="0.35"></line>
+      <line x1="385" y1="8" x2="220" y2="142" stroke="#5ab4f5" stroke-width="0.6" opacity="0.35"></line>
+      <line x1="0" y1="110" x2="220" y2="142" stroke="#5ab4f5" stroke-width="0.6" opacity="0.28"></line>
+      <line x1="440" y1="185" x2="220" y2="142" stroke="#5ab4f5" stroke-width="0.6" opacity="0.28"></line>
+      <line x1="100" y1="284" x2="220" y2="142" stroke="#5ab4f5" stroke-width="0.6" opacity="0.22"></line>
+      <line x1="340" y1="284" x2="220" y2="142" stroke="#5ab4f5" stroke-width="0.6" opacity="0.22"></line>
+      <line x1="200" y1="0" x2="220" y2="142" stroke="#5ab4f5" stroke-width="0.4" opacity="0.18"></line>
+      <line x1="420" y1="50" x2="220" y2="142" stroke="#5ab4f5" stroke-width="0.4" opacity="0.18"></line>
+      <circle cx="220" cy="142" r="4" fill="#5ab4f5" opacity="0.65"></circle>
+      <circle cx="55" cy="0" r="2" fill="#5ab4f5" opacity="0.45"></circle>
+      <circle cx="385" cy="8" r="2" fill="#5ab4f5" opacity="0.45"></circle>
+      <circle cx="0" cy="110" r="2" fill="#5ab4f5" opacity="0.35"></circle>
+      <circle cx="440" cy="185" r="2" fill="#5ab4f5" opacity="0.35"></circle>
+      <circle cx="100" cy="284" r="2" fill="#5ab4f5" opacity="0.28"></circle>
+      <circle cx="340" cy="284" r="2" fill="#5ab4f5" opacity="0.28"></circle>
+    </svg>
+    <!-- texto centrado -->
+    <div style="position:relative;z-index:2;text-align:center;padding:0 36px">
+      <div style="display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;padding:3px 10px;border:1px solid rgba(90,180,245,0.22);background:rgba(90,180,245,0.05)">
+        <div style="width:4px;height:4px;border-radius:50%;background:#5ab4f5"></div>
+        <span style="font-family:'Caveat',cursive;font-size:8px;letter-spacing:1.5px;color:#5ab4f5;text-transform:uppercase">Disponível para projetos</span>
+      </div>
+      <div style="font-family:'Caveat',cursive;font-size:41px;font-weight:700;color:#e8f2ff;line-height:0.89;margin-bottom:12px">ENGENHARIA<br>QUE NÃO<br>SAI DE MODA.</div>
+      <div style="height:4px;width:55%;background:rgba(255,255,255,0.06);border-radius:1px;margin:0 auto 3px"></div>
+      <div style="height:4px;width:42%;background:rgba(255,255,255,0.06);border-radius:1px;margin:0 auto 14px"></div>
+      <div style="display:flex;justify-content:center;gap:7px">
+        <div style="padding:5px 13px;background:#5ab4f5;font-family:'Caveat',cursive;font-size:10px;color:#070d1f">Ver projetos →</div>
+        <div style="padding:5px 11px;border:1px solid rgba(90,180,245,0.2);font-family:'Caveat',cursive;font-size:10px;color:rgba(255,255,255,0.3)">YouTube</div>
+      </div>
+      <div style="margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:0.28">
+        <div style="width:1px;height:18px;background:#5ab4f5"></div>
+        <span style="font-family:'Caveat',cursive;font-size:7px;letter-spacing:2px;color:#5ab4f5;text-transform:uppercase">scroll</span>
+      </div>
+    </div>
+    <div style="position:absolute;bottom:8px;left:12px;font-family:'Caveat',cursive;font-size:7px;color:rgba(90,180,245,0.3)">canvas: streams convergindo ao centro</div>
+  </div>
+
+  <!-- 02 RESOLVO: 2 colunas largas -->
+  <div style="background:#09101f;padding:16px">
+    <div style="font-family:'Caveat',cursive;font-size:7px;letter-spacing:2.5px;color:rgba(90,180,245,0.42);margin-bottom:8px;text-transform:uppercase">02 — O que eu resolvo</div>
+    <div style="font-family:'Caveat',cursive;font-size:21px;font-weight:700;color:#e8f2ff;margin-bottom:12px;line-height:1">CAPACIDADES</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(90,180,245,0.07)">
+      <div style="background:#070d1f;padding:11px 10px">
+        <div style="font-family:'Caveat',cursive;font-size:7px;color:#5ab4f5;margin-bottom:4px">01 — 02</div>
+        <div style="font-family:'Caveat',cursive;font-size:13px;font-weight:700;color:#e8f2ff;line-height:1.1;margin-bottom:6px">DADOS &amp;<br>AUTOMAÇÃO</div>
+        <div style="height:3px;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+        <div style="height:3px;width:80%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+        <div style="height:3px;width:60%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+        <div style="height:3px;width:75%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:7px"></div>
+        <div style="font-family:'Caveat',cursive;font-size:7px;color:rgba(90,180,245,0.5)">Pipeline · Airflow · Spark →</div>
+      </div>
+      <div style="background:#070d1f;padding:11px 10px">
+        <div style="font-family:'Caveat',cursive;font-size:7px;color:#5ab4f5;margin-bottom:4px">03 — 04</div>
+        <div style="font-family:'Caveat',cursive;font-size:13px;font-weight:700;color:#e8f2ff;line-height:1.1;margin-bottom:6px">IA &amp;<br>WEB</div>
+        <div style="height:3px;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+        <div style="height:3px;width:85%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+        <div style="height:3px;width:65%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+        <div style="height:3px;width:70%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:7px"></div>
+        <div style="font-family:'Caveat',cursive;font-size:7px;color:rgba(90,180,245,0.5)">Multi-agentes · Django →</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 CASES: alternado esq/dir -->
+  <div style="background:#050b18;padding:14px 16px">
+    <div style="font-family:'Caveat',cursive;font-size:7px;letter-spacing:2.5px;color:rgba(90,180,245,0.42);margin-bottom:9px;text-transform:uppercase">03 — Projetos / Cases</div>
+    <!-- case 01: texto esq + visual dir -->
+    <div style="border:1px solid rgba(90,180,245,0.1);margin-bottom:7px;display:grid;grid-template-columns:1fr 130px">
+      <div style="padding:10px 12px;border-right:1px solid rgba(90,180,245,0.07)">
+        <div style="font-family:'Caveat',cursive;font-size:16px;font-weight:700;color:#e8f2ff;margin-bottom:6px">CASE 01</div>
+        <div style="font-family:'Caveat',cursive;font-size:7px;color:#5ab4f5;margin-bottom:3px">Problema</div>
+        <div style="height:3px;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+        <div style="height:3px;width:85%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:5px"></div>
+        <div style="font-family:'Caveat',cursive;font-size:7px;color:#5ab4f5;margin-bottom:3px">Solução técnica</div>
+        <div style="height:3px;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+        <div style="height:3px;width:70%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:5px"></div>
+        <div style="font-family:'Caveat',cursive;font-size:7px;color:#5ab4f5;margin-bottom:5px">Resultado</div>
+        <div style="font-family:'Caveat',cursive;font-size:11px;font-weight:700;color:#5ab4f5">VER PROJETO →</div>
+      </div>
+      <div style="background:#040a16;display:flex;align-items:center;justify-content:center">
+        <span style="font-family:'Caveat',cursive;font-size:7px;color:rgba(90,180,245,0.2)">[ visual ]</span>
+      </div>
+    </div>
+    <!-- case 02: visual esq + texto dir (alternado) -->
+    <div style="border:1px solid rgba(90,180,245,0.07);display:grid;grid-template-columns:130px 1fr">
+      <div style="background:#040a16;border-right:1px solid rgba(90,180,245,0.07);display:flex;align-items:center;justify-content:center">
+        <span style="font-family:'Caveat',cursive;font-size:7px;color:rgba(90,180,245,0.18)">[ visual ]</span>
+      </div>
+      <div style="padding:10px 12px">
+        <div style="font-family:'Caveat',cursive;font-size:16px;font-weight:700;color:#e8f2ff;margin-bottom:5px">CASE 02</div>
+        <div style="height:3px;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+        <div style="height:3px;width:75%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:2px"></div>
+        <div style="height:3px;width:60%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:7px"></div>
+        <div style="font-family:'Caveat',cursive;font-size:11px;font-weight:700;color:#5ab4f5">VER PROJETO →</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 CANAL: vídeo grande em destaque -->
+  <div style="background:#09101f;padding:14px 16px">
+    <div style="font-family:'Caveat',cursive;font-size:7px;letter-spacing:2.5px;color:rgba(90,180,245,0.42);margin-bottom:9px;text-transform:uppercase">04 — Canal / Conteúdo</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start">
+      <div>
+        <div style="font-family:'Caveat',cursive;font-size:15px;font-weight:700;color:#e8f2ff;margin-bottom:5px;line-height:1">YOUTUBE<br>COMO PROVA</div>
+        <div style="height:3px;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:3px"></div>
+        <div style="height:3px;width:75%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:7px"></div>
+        <div style="font-family:'Caveat',cursive;font-size:7px;color:#5ab4f5;margin-bottom:9px">ver canal →</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px">
+          <div style="aspect-ratio:16/9;background:#0a1322;border:1px solid rgba(90,180,245,0.07);display:flex;align-items:center;justify-content:center"><span style="font-size:8px;color:rgba(255,255,255,0.15)">▶</span></div>
+          <div style="aspect-ratio:16/9;background:#0a1322;border:1px solid rgba(90,180,245,0.07);display:flex;align-items:center;justify-content:center"><span style="font-size:8px;color:rgba(255,255,255,0.15)">▶</span></div>
+          <div style="aspect-ratio:16/9;background:#0a1322;border:1px solid rgba(90,180,245,0.07);display:flex;align-items:center;justify-content:center"><span style="font-size:8px;color:rgba(255,255,255,0.15)">▶</span></div>
+        </div>
+      </div>
+      <!-- vídeo destaque grande -->
+      <div style="aspect-ratio:16/9;background:#0a1322;border:1px solid rgba(90,180,245,0.1);display:flex;align-items:center;justify-content:center">
+        <div style="text-align:center">
+          <div style="width:30px;height:30px;border-radius:50%;background:rgba(90,180,245,0.18);border:1px solid rgba(90,180,245,0.3);margin:0 auto 5px;display:flex;align-items:center;justify-content:center"><span style="font-size:10px;color:#5ab4f5">▶</span></div>
+          <div style="font-family:'Caveat',cursive;font-size:7px;color:rgba(90,180,245,0.38)">destaque</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 PESQUISA: step-by-step -->
+  <div style="background:#050b18;padding:14px 16px">
+    <div style="font-family:'Caveat',cursive;font-size:7px;letter-spacing:2.5px;color:rgba(90,180,245,0.42);margin-bottom:8px;text-transform:uppercase">05 — Pesquisa Interativa</div>
+    <div style="font-family:'Caveat',cursive;font-size:15px;font-weight:700;color:#e8f2ff;margin-bottom:9px;line-height:1">3 PERGUNTAS</div>
+    <div style="display:flex;gap:6px;align-items:center;margin-bottom:9px">
+      <div style="width:18px;height:18px;border-radius:50%;background:#5ab4f5;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-family:'Caveat',cursive;font-size:8px;color:#070d1f;font-weight:700">1</span></div>
+      <div style="flex:1;height:1px;background:rgba(90,180,245,0.2)"></div>
+      <div style="width:18px;height:18px;border-radius:50%;border:1px solid rgba(90,180,245,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-family:'Caveat',cursive;font-size:8px;color:#5ab4f5">2</span></div>
+      <div style="flex:1;height:1px;background:rgba(90,180,245,0.1)"></div>
+      <div style="width:18px;height:18px;border-radius:50%;border:1px solid rgba(90,180,245,0.14);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-family:'Caveat',cursive;font-size:8px;color:rgba(90,180,245,0.4)">3</span></div>
+    </div>
+    <div style="padding:8px 10px;border:1px solid rgba(90,180,245,0.12);background:rgba(90,180,245,0.03);margin-bottom:8px">
+      <div style="font-family:'Caveat',cursive;font-size:10px;color:rgba(255,255,255,0.45);margin-bottom:5px">[ Pergunta ativa — passo 1 de 3 ]</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <div style="padding:3px 9px;border:1px solid rgba(90,180,245,0.2);font-family:'Caveat',cursive;font-size:8px;color:rgba(90,180,245,0.5)">Opção A</div>
+        <div style="padding:3px 9px;border:1px solid rgba(90,180,245,0.2);font-family:'Caveat',cursive;font-size:8px;color:rgba(90,180,245,0.5)">Opção B</div>
+        <div style="padding:3px 9px;border:1px solid rgba(90,180,245,0.2);font-family:'Caveat',cursive;font-size:8px;color:rgba(90,180,245,0.5)">Opção C</div>
+      </div>
+    </div>
+    <div style="padding:5px 14px;background:#5ab4f5;display:inline-block;font-family:'Caveat',cursive;font-size:9px;color:#070d1f">Próximo →</div>
+  </div>
+
+  <!-- 07 CONTATO -->
+  <div style="background:#070d1f;padding:20px 16px">
+    <div style="font-family:'Caveat',cursive;font-size:7px;letter-spacing:2.5px;color:rgba(90,180,245,0.42);margin-bottom:9px;text-transform:uppercase">07 — Contato / CTA</div>
+    <div style="font-family:'Caveat',cursive;font-size:34px;font-weight:700;color:#e8f2ff;line-height:0.87;margin-bottom:11px">VAMOS<br>CONSTRUIR<br>ALGO?</div>
+    <div style="height:4px;width:46%;background:rgba(255,255,255,0.05);border-radius:1px;margin-bottom:11px"></div>
+    <div style="padding:6px 16px;background:#5ab4f5;display:inline-block;font-family:'Caveat',cursive;font-size:9px;color:#070d1f;margin-bottom:11px">Entrar em contato →</div>
+    <div style="display:flex;gap:16px">
+      <span style="font-family:'Caveat',cursive;font-size:7px;color:rgba(255,255,255,0.18)">GitHub</span>
+      <span style="font-family:'Caveat',cursive;font-size:7px;color:rgba(255,255,255,0.18)">LinkedIn</span>
+      <span style="font-family:'Caveat',cursive;font-size:7px;color:rgba(255,255,255,0.18)">YouTube</span>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+  1c  CONTRASTE — split 50/50, fundo claro, vermelho
+══════════════════════════════════════════════════ -->
+<div class="dv-opt" id="1c">
+<div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Contraste — split 50/50, fundo claro, vermelho</div>
+<div class="dv-card" style="width:440px">
+
+  <!-- NAV: light -->
+  <div style="height:36px;background:#f5f4f1;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid rgba(0,0,0,0.07)">
+    <span style="font-family:'Caveat',cursive;font-size:16px;font-weight:700;color:#d4372b">RF.</span>
+    <div style="display:flex;gap:11px;align-items:center">
+      <div style="height:4px;width:50px;background:rgba(0,0,0,0.08);border-radius:2px"></div>
+      <div style="height:4px;width:44px;background:rgba(0,0,0,0.08);border-radius:2px"></div>
+      <div style="height:4px;width:38px;background:rgba(0,0,0,0.08);border-radius:2px"></div>
+      <div style="height:4px;width:44px;background:rgba(0,0,0,0.08);border-radius:2px"></div>
+    </div>
+    <div style="padding:4px 10px;border:1px solid rgba(212,55,43,0.5);font-family:'Caveat',cursive;font-size:9px;color:#d4372b">Contato</div>
+  </div>
+
+  <!-- HERO: split 50/50 — cream com tipo esq / vermelho com busto dir -->
+  <div style="height:284px;display:flex">
+    <div style="width:50%;background:#f5f4f1;padding:22px 18px;display:flex;flex-direction:column;justify-content:center">
+      <div style="height:5px;width:52px;background:rgba(212,55,43,0.18);border-radius:1px;margin-bottom:13px"></div>
+      <div style="font-family:'Caveat',cursive;font-size:38px;font-weight:700;color:#0e0e0c;line-height:0.87;margin-bottom:14px">ENGENHARIA<br>QUE NÃO<br>SAI DE<br>MODA.</div>
+      <div style="height:4px;width:74%;background:rgba(0,0,0,0.08);border-radius:1px;margin-bottom:3px"></div>
+      <div style="height:4px;width:57%;background:rgba(0,0,0,0.08);border-radius:1px;margin-bottom:13px"></div>
+      <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-start">
+        <div style="padding:5px 13px;background:#d4372b;font-family:'Caveat',cursive;font-size:10px;color:#fff">Ver projetos →</div>
+        <div style="padding:5px 12px;border:1px solid rgba(0,0,0,0.1);font-family:'Caveat',cursive;font-size:10px;color:rgba(0,0,0,0.38)">YouTube →</div>
+      </div>
+    </div>
+    <!-- direita: vermelho + busto -->
+    <div style="width:50%;background:#d4372b;position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden">
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 28%,rgba(255,255,255,0.15),transparent 55%)"></div>
+      <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg" style="width:152px;height:auto;color:rgba(0,0,0,0.2)">
+        <ellipse cx="50" cy="40" rx="30" ry="34" fill="currentColor"></ellipse>
+        <path d="M43 72 L43 89 L57 89 L57 72 Z" fill="currentColor"></path>
+        <path d="M10 108 Q50 87 90 108 L94 120 L6 120 Z" fill="currentColor"></path>
+      </svg>
+      <div style="position:absolute;top:9px;right:10px;font-family:'Caveat',cursive;font-size:8px;color:rgba(255,255,255,0.45);text-align:right;line-height:1.5">Three.js<br>3D interativo</div>
+    </div>
+  </div>
+
+  <!-- 02 RESOLVO: lista numerada vertical -->
+  <div style="background:#f5f4f1;padding:16px">
+    <div style="font-family:'Caveat',cursive;font-size:7px;letter-spacing:2.5px;color:rgba(212,55,43,0.5);margin-bottom:8px;text-transform:uppercase">02 — O que eu resolvo</div>
+    <div style="font-family:'Caveat',cursive;font-size:21px;font-weight:700;color:#0e0e0c;margin-bottom:11px;line-height:1">CAPACIDADES</div>
+    <div style="display:flex;flex-direction:column">
+      <div style="padding:9px 0;border-bottom:1px solid rgba(0,0,0,0.06);display:flex;align-items:baseline;gap:12px">
+        <span style="font-family:'Caveat',cursive;font-size:13px;font-weight:700;color:#d4372b;flex-shrink:0;width:20px">01</span>
+        <div style="flex:1">
+          <div style="font-family:'Caveat',cursive;font-size:13px;font-weight:700;color:#0e0e0c">Pipeline de Dados</div>
+          <div style="height:3px;width:88%;background:rgba(0,0,0,0.07);border-radius:1px;margin-top:3px"></div>
+        </div>
+      </div>
+      <div style="padding:9px 0;border-bottom:1px solid rgba(0,0,0,0.06);display:flex;align-items:baseline;gap:12px">
+        <span style="font-family:'Caveat',cursive;font-size:13px;font-weight:700;color:#d4372b;flex-shrink:0;width:20px">02</span>
+        <div style="flex:1">
+          <div style="font-family:'Caveat',cursive;font-size:13px;font-weight:700;color:#0e0e0c">Automação com IA</div>
+          <div style="height:3px;width:82%;background:rgba(0,0,0,0.07);border-radius:1px;margin-top:3px"></div>
+        </div>
+      </div>
+      <div style="padding:9px 0;border-bottom:1px solid rgba(0,0,0,0.06);display:flex;align-items:baseline;gap:12px">
+        <span style="font-family:'Caveat',cursive;font-size:13px;font-weight:700;color:#d4372b;flex-shrink:0;width:20px">03</span>
+        <div style="flex:1">
+          <div style="font-family:'Caveat',cursive;font-size:13px;font-weight:700;color:#0e0e0c">Multi-Agentes</div>
+          <div style="height:3px;width:74%;background:rgba(0,0,0,0.07);border-radius:1px;margin-top:3px"></div>
+        </div>
+      </div>
+      <div style="padding:9px 0;display:flex;align-items:baseline;gap:12px">
+        <span style="font-family:'Caveat',cursive;font-size:13px;font-weight:700;color:#d4372b;flex-shrink:0;width:20px">04</span>
+        <div style="flex:1">
+          <div style="font-family:'Caveat',cursive;font-size:13px;font-weight:700;color:#0e0e0c">Webapp Django</div>
+          <div style="height:3px;width:79%;background:rgba(0,0,0,0.07);border-radius:1px;margin-top:3px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 CASES: linhas horizontais limpas -->
+  <div style="background:#eeecea;padding:14px 16px">
+    <div style="font-family:'Caveat',cursive;font-size:7px;letter-spacing:2.5px;color:rgba(212,55,43,0.5);margin-bottom:9px;text-transform:uppercase">03 — Projetos / Cases</div>
+    <!-- case 01 -->
+    <div style="border-top:2px solid #d4372b;padding:10px 0;margin-bottom:8px">
+      <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:7px">
+        <span style="font-family:'Caveat',cursive;font-size:8px;color:rgba(212,55,43,0.5)">01</span>
+        <span style="font-family:'Caveat',cursive;font-size:18px;font-weight:700;color:#0e0e0c">NOME DO CASE</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px">
+        <div>
+          <div style="font-family:'Caveat',cursive;font-size:6px;color:#d4372b;margin-bottom:3px;text-transform:uppercase;letter-spacing:1.5px">Problema</div>
+          <div style="height:3px;background:rgba(0,0,0,0.08);border-radius:1px;margin-bottom:2px"></div>
+          <div style="height:3px;width:80%;background:rgba(0,0,0,0.08);border-radius:1px"></div>
+        </div>
+        <div>
+          <div style="font-family:'Caveat',cursive;font-size:6px;color:#d4372b;margin-bottom:3px;text-transform:uppercase;letter-spacing:1.5px">Solução</div>
+          <div style="height:3px;background:rgba(0,0,0,0.08);border-radius:1px;margin-bottom:2px"></div>
+          <div style="height:3px;width:70%;background:rgba(0,0,0,0.08);border-radius:1px"></div>
+        </div>
+        <div>
+          <div style="font-family:'Caveat',cursive;font-size:6px;color:#d4372b;margin-bottom:3px;text-transform:uppercase;letter-spacing:1.5px">Resultado</div>
+          <div style="height:3px;background:rgba(0,0,0,0.08);border-radius:1px;margin-bottom:2px"></div>
+          <div style="height:3px;width:60%;background:rgba(0,0,0,0.08);border-radius:1px"></div>
+        </div>
+      </div>
+      <div style="height:52px;background:rgba(0,0,0,0.04);border:1px dashed rgba(0,0,0,0.1);display:flex;align-items:center;justify-content:space-between;padding:0 12px">
+        <span style="font-family:'Caveat',cursive;font-size:8px;color:rgba(0,0,0,0.22)">[ prova visual ]</span>
+        <span style="font-family:'Caveat',cursive;font-size:12px;font-weight:700;color:#d4372b">VER RESULTADO →</span>
+      </div>
+    </div>
+    <!-- case 02 -->
+    <div style="border-top:1px solid rgba(0,0,0,0.08);padding:8px 0;display:flex;align-items:center;gap:10px">
+      <span style="font-family:'Caveat',cursive;font-size:8px;color:rgba(212,55,43,0.4)">02</span>
+      <span style="font-family:'Caveat',cursive;font-size:15px;font-weight:700;color:rgba(14,14,12,0.38)">CASE 02…</span>
+      <span style="margin-left:auto;font-family:'Caveat',cursive;font-size:7px;color:rgba(212,55,43,0.35)">mesma estrutura ↓</span>
+    </div>
+  </div>
+
+  <!-- 04 CANAL -->
+  <div style="background:#f5f4f1;padding:14px 16px">
+    <div style="font-family:'Caveat',cursive;font-size:7px;letter-spacing:2.5px;color:rgba(212,55,43,0.5);margin-bottom:9px;text-transform:uppercase">04 — Canal / Conteúdo</div>
+    <div style="display:flex;gap:10px;align-items:flex-start">
+      <div style="flex:0 0 130px">
+        <div style="font-family:'Caveat',cursive;font-size:14px;font-weight:700;color:#0e0e0c;margin-bottom:5px;line-height:1">YOUTUBE<br>COMO PROVA</div>
+        <div style="height:3px;background:rgba(0,0,0,0.07);border-radius:1px;margin-bottom:2px"></div>
+        <div style="height:3px;width:80%;background:rgba(0,0,0,0.07);border-radius:1px;margin-bottom:7px"></div>
+        <div style="font-family:'Caveat',cursive;font-size:7px;color:#d4372b">ver canal →</div>
+      </div>
+      <div style="flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px">
+        <div style="aspect-ratio:16/9;background:#e8e6e2;border:1px solid rgba(0,0,0,0.06);display:flex;align-items:center;justify-content:center"><span style="font-family:'Caveat',cursive;font-size:10px;color:rgba(0,0,0,0.2)">▶</span></div>
+        <div style="aspect-ratio:16/9;background:#e8e6e2;border:1px solid rgba(0,0,0,0.06);display:flex;align-items:center;justify-content:center"><span style="font-family:'Caveat',cursive;font-size:10px;color:rgba(0,0,0,0.2)">▶</span></div>
+        <div style="aspect-ratio:16/9;background:#e8e6e2;border:1px solid rgba(0,0,0,0.06);display:flex;align-items:center;justify-content:center"><span style="font-family:'Caveat',cursive;font-size:10px;color:rgba(0,0,0,0.2)">▶</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 PESQUISA -->
+  <div style="background:#eeecea;padding:14px 16px">
+    <div style="font-family:'Caveat',cursive;font-size:7px;letter-spacing:2.5px;color:rgba(212,55,43,0.5);margin-bottom:8px;text-transform:uppercase">05 — Pesquisa Interativa</div>
+    <div style="font-family:'Caveat',cursive;font-size:15px;font-weight:700;color:#0e0e0c;margin-bottom:9px;line-height:1">3 PERGUNTAS</div>
+    <div style="display:flex;flex-direction:column;gap:5px;margin-bottom:9px">
+      <div style="padding:6px 9px;border:1px solid rgba(0,0,0,0.08);background:#f5f4f1;font-family:'Caveat',cursive;font-size:9px;color:rgba(0,0,0,0.33)">[ Pergunta 01 — opções A / B / C ]</div>
+      <div style="padding:6px 9px;border:1px solid rgba(0,0,0,0.08);background:#f5f4f1;font-family:'Caveat',cursive;font-size:9px;color:rgba(0,0,0,0.33)">[ Pergunta 02 — opções A / B ]</div>
+      <div style="padding:6px 9px;border:1px solid rgba(0,0,0,0.08);background:#f5f4f1;font-family:'Caveat',cursive;font-size:9px;color:rgba(0,0,0,0.33)">[ Pergunta 03 — texto livre ]</div>
+    </div>
+    <div style="padding:5px 16px;background:#d4372b;display:inline-block;font-family:'Caveat',cursive;font-size:9px;color:#fff">Enviar →</div>
+  </div>
+
+  <!-- 07 CONTATO -->
+  <div style="background:#f5f4f1;padding:20px 16px">
+    <div style="font-family:'Caveat',cursive;font-size:7px;letter-spacing:2.5px;color:rgba(212,55,43,0.5);margin-bottom:9px;text-transform:uppercase">07 — Contato / CTA</div>
+    <div style="font-family:'Caveat',cursive;font-size:34px;font-weight:700;color:#0e0e0c;line-height:0.87;margin-bottom:11px">VAMOS<br>CONSTRUIR<br>ALGO?</div>
+    <div style="height:4px;width:46%;background:rgba(0,0,0,0.07);border-radius:1px;margin-bottom:11px"></div>
+    <div style="padding:6px 16px;background:#d4372b;display:inline-block;font-family:'Caveat',cursive;font-size:9px;color:#fff;margin-bottom:11px">Entrar em contato →</div>
+    <div style="display:flex;gap:16px">
+      <span style="font-family:'Caveat',cursive;font-size:7px;color:rgba(0,0,0,0.3)">GitHub</span>
+      <span style="font-family:'Caveat',cursive;font-size:7px;color:rgba(0,0,0,0.3)">LinkedIn</span>
+      <span style="font-family:'Caveat',cursive;font-size:7px;color:rgba(0,0,0,0.3)">YouTube</span>
+    </div>
+  </div>
+
+</div>
+</div>
+
+</div>
+<p class="dv-next">Próximos: "desenvolva <a class="dv-oid" href="#1a">1a</a> com variações nas seções de cases" · "misture o fundo de <a class="dv-oid" href="#1b">1b</a> com o split de <a class="dv-oid" href="#1c">1c</a>" · "novas direções para o hero"</p>
+</section>
+</x-dc>
+</body>
+</html>

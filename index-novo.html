@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ricardo Filgueiras — Engenharia de Dados & IA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Space+Grotesk:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── DESIGN TOKENS ─────────────────────────────── */
+    :root {
+      --bg-deep:    #0d0a08;
+      --bg-mid:     #131008;
+      --bg-card:    #1c1410;
+      --bg-lift:    #241a12;
+
+      --brick:      #C0523A;
+      --brick-lit:  #d4604a;
+      --brick-dim:  rgba(192,82,58,.45);
+      --brick-fog:  rgba(192,82,58,.08);
+
+      --cream:      #ede5de;
+      --cream-dim:  rgba(237,229,222,.5);
+      --cream-ghost:rgba(237,229,222,.07);
+
+      --line:       rgba(255,255,255,.06);
+      --line-mid:   rgba(255,255,255,.1);
+
+      --font-display: 'Caveat', cursive;
+      --font-body:    'Space Grotesk', sans-serif;
+      --font-mono:    'Space Mono', monospace;
+    }
+
+    /* ─── RESET ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-deep);
+      color: var(--cream);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── SCROLLBAR ──────────────────────────────────── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track  { background: var(--bg-deep); }
+    ::-webkit-scrollbar-thumb  { background: var(--bg-card); border-radius: 2px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--brick); }
+
+    /* ─── UTILITY TYPES ──────────────────────────────── */
+    .label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      color: var(--brick-dim);
+    }
+    .display {
+      font-family: var(--font-display);
+      font-weight: 700;
+      line-height: .87;
+      color: var(--cream);
+    }
+    .body-sm {
+      font-size: 13px;
+      color: var(--cream-dim);
+      line-height: 1.75;
+    }
+
+    /* ─── LAYOUT ─────────────────────────────────────── */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    .h-rule  { border: none; border-top: 1px solid var(--line); }
+    .v-rule  { width: 1px; background: var(--line); align-self: stretch; flex-shrink: 0; }
+
+    /* ─── SCROLL REVEAL ──────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .reveal.on { opacity: 1; transform: translateY(0); }
+
+    /* ─── NAV ────────────────────────────────────────── */
+    #nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      padding: 22px 40px;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: padding .4s, background .4s, border-color .4s, backdrop-filter .4s;
+      border-bottom: 1px solid transparent;
+    }
+    #nav.scrolled {
+      padding: 14px 40px;
+      background: rgba(13,10,8,.9);
+      backdrop-filter: blur(16px);
+      border-bottom-color: var(--line);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--brick);
+    }
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      transition: color .2s;
+    }
+    .nav-link:hover { color: var(--cream); }
+    .nav-cta {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--brick);
+      border: 1px solid var(--brick-dim);
+      padding: 6px 20px;
+      transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--brick-fog); }
+    #nav-toggle { display: none; background: none; border: none; cursor: pointer; }
+
+    /* ─── BUTTONS ────────────────────────────────────── */
+    .btn {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      padding: 10px 26px;
+      transition: background .2s, transform .15s;
+      cursor: pointer;
+    }
+    .btn-brick {
+      background: var(--brick);
+      color: var(--cream);
+      border: 1px solid var(--brick);
+    }
+    .btn-brick:hover { background: var(--brick-lit); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--cream-dim);
+      border: 1px solid var(--line-mid);
+    }
+    .btn-outline:hover { border-color: var(--brick-dim); color: var(--cream); }
+
+    /* ─── HERO ───────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      padding-top: 80px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 64px;
+      align-items: center;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-circle {
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: var(--brick);
+      right: -60px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1;
+      opacity: .82;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      margin-top: 48px;
+      padding-top: 40px;
+      border-top: 1px solid var(--line);
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--brick);
+    }
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      margin-top: 2px;
+    }
+    .hero-portrait-wrap {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 2;
+    }
+    .hero-portrait {
+      width: 100%;
+      max-width: 380px;
+      object-fit: cover;
+      filter: grayscale(15%);
+      position: relative;
+      z-index: 2;
+    }
+    .hero-portrait-grid {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent, transparent 39px,
+        rgba(237,229,222,.04) 40px
+      );
+      pointer-events: none;
+      z-index: 3;
+    }
+    .hero-floor { position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: var(--line); }
+
+    /* ─── SECTIONS SHARED ────────────────────────────── */
+    .sec { padding: 80px 0; }
+    .sec-head { margin-bottom: 40px; }
+    .sec-head .display { font-size: clamp(36px,4.5vw,60px); margin-top: 10px; }
+
+    /* ─── CAPACIDADES ────────────────────────────────── */
+    #capacidades { background: var(--bg-mid); border-top: 1px solid var(--line); }
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .cap-cell {
+      padding: 28px 20px;
+      border-right: 1px solid var(--line);
+    }
+    .cap-cell:last-child { border-right: none; }
+    .cap-num {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--brick);
+      margin-bottom: 14px;
+    }
+    .cap-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+    .cap-arrow {
+      font-family: var(--font-display);
+      font-size: 15px;
+      color: var(--brick);
+      margin-top: 16px;
+      display: inline-block;
+      transition: letter-spacing .2s;
+    }
+    .cap-cell:hover .cap-arrow { letter-spacing: .05em; }
+
+    /* ─── PROJETOS ───────────────────────────────────── */
+    #projetos { background: var(--bg-deep); border-top: 1px solid var(--line); }
+    .project-card {
+      border: 1px solid var(--line);
+      margin-bottom: 2px;
+      transition: border-color .3s;
+    }
+    .project-card:hover { border-color: var(--brick-dim); }
+    .project-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+    .project-num {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--cream-dim);
+      flex-shrink: 0;
+    }
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+    .project-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border-bottom: 1px solid var(--line);
+    }
+    .project-col {
+      padding: 14px 18px;
+      border-right: 1px solid var(--line);
+    }
+    .project-col:last-child { border-right: none; }
+    .col-label {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--brick);
+      margin-bottom: 7px;
+    }
+    .project-footer {
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tag-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      padding: 3px 10px;
+      border: 1px solid var(--line);
+      color: var(--cream-dim);
+    }
+    .project-cta {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--brick);
+      transition: letter-spacing .2s;
+    }
+    .project-cta:hover { letter-spacing: .04em; }
+
+    /* ─── PROJETOS — mostrar mais ────────────────────── */
+    .projects-extra { display: none; }
+    .projects-extra.open { display: block; }
+    .btn-mostrar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      padding: 10px 26px;
+      border: 1px solid var(--line-mid);
+      color: var(--cream-dim);
+      background: transparent;
+      cursor: pointer;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-mostrar:hover { border-color: var(--brick-dim); color: var(--cream); }
+    .btn-mostrar svg { transition: transform .35s ease; }
+    .btn-mostrar.open svg { transform: rotate(180deg); }
+
+    /* ─── CANAL ──────────────────────────────────────── */
+    #canal { background: var(--bg-mid); border-top: 1px solid var(--line); }
+    .canal-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .vid-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .vid-thumb {
+      display: block;
+      aspect-ratio: 16/9;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      transition: border-color .3s;
+    }
+    .vid-thumb:hover { border-color: var(--brick-dim); }
+    .vid-thumb.featured { grid-column: 1/-1; }
+    .vid-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: .55;
+      transition: opacity .4s;
+    }
+    .vid-thumb:hover img { opacity: .85; }
+    .vid-play {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .vid-thumb:hover .vid-play { opacity: 1; }
+    .vid-play-icon {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--brick);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .vid-thumb.featured .vid-play-icon { width: 56px; height: 56px; }
+
+    /* ─── QUOTE ──────────────────────────────────────── */
+    #quote {
+      padding: 72px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-deep);
+    }
+
+    /* ─── CONTATO ────────────────────────────────────── */
+    #contato { background: var(--bg-mid); border-top: 1px solid var(--line); }
+    .link-row {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 2px;
+      background: var(--line);
+      margin-bottom: 64px;
+    }
+    .link-card {
+      background: var(--bg-deep);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 30px 16px;
+      transition: background .25s;
+    }
+    .link-card:hover { background: var(--brick-fog); }
+    .link-card:hover .link-icon { fill: var(--brick); stroke: var(--brick); }
+    .link-icon { fill: var(--cream-dim); stroke: var(--cream-dim); transition: fill .25s, stroke .25s; }
+    .link-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      transition: color .25s;
+    }
+    .link-card:hover .link-label { color: var(--cream); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .field {
+      display: block;
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 14px;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .field::placeholder { color: var(--cream-dim); }
+    .field:focus { border-color: var(--brick-dim); }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line); margin-bottom: 2px; }
+    .btn-submit {
+      border: none;
+      width: 100%;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────── */
+    footer {
+      padding: 28px 40px;
+      border-top: 1px solid var(--line);
+      background: var(--bg-deep);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+    }
+
+    /* ─── MOBILE NAV ─────────────────────────────────── */
+    #mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--bg-deep);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+    }
+    #mobile-nav.open { display: flex; }
+    .mobile-nav-link {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--cream-dim);
+      transition: color .2s;
+    }
+    .mobile-nav-link:hover { color: var(--brick); }
+
+    /* ─── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 900px) {
+      .container { padding: 0 20px; }
+      #nav { padding: 16px 20px; }
+      #nav.scrolled { padding: 12px 20px; }
+      .nav-links, .nav-cta { display: none; }
+      #nav-toggle { display: block; }
+      .hero-grid { grid-template-columns: 1fr; gap: 0; }
+      .hero-circle { width: 280px; height: 280px; right: -50px; top: 60%; }
+      .hero-portrait-wrap { display: none; }
+      .hero-stats { gap: 20px; }
+      .cap-grid { grid-template-columns: 1fr 1fr; }
+      .cap-cell { border-bottom: 1px solid var(--line); }
+      .cap-cell:nth-child(2) { border-right: none; }
+      .cap-cell:nth-child(3) { border-bottom: none; }
+      .cap-cell:nth-child(4) { border-right: none; border-bottom: none; }
+      .project-cols { grid-template-columns: 1fr; }
+      .project-col { border-right: none; border-bottom: 1px solid var(--line); }
+      .project-col:last-child { border-bottom: none; }
+      .canal-grid { grid-template-columns: 1fr; gap: 40px; }
+      .vid-grid { grid-template-columns: 1fr; }
+      .vid-thumb.featured { grid-column: auto; }
+      .link-row { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .field-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+
+    /* ─── REDUCED MOTION ─────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ─── MOBILE NAV ─────────────────────────────────────── -->
+<div id="mobile-nav">
+  <button onclick="closeMobileNav()" style="position:absolute;top:20px;right:20px;background:none;border:none;cursor:pointer">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--cream-dim)" stroke-width="1.5">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+  </button>
+  <a href="#hero"         class="mobile-nav-link" onclick="closeMobileNav()">Início</a>
+  <a href="#capacidades"  class="mobile-nav-link" onclick="closeMobileNav()">Capacidades</a>
+  <a href="#projetos"     class="mobile-nav-link" onclick="closeMobileNav()">Projetos</a>
+  <a href="#canal"        class="mobile-nav-link" onclick="closeMobileNav()">Canal</a>
+  <a href="#contato"      class="mobile-nav-link" onclick="closeMobileNav()">Contato</a>
+</div>
+
+<!-- ─── NAV ───────────────────────────────────────────── -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">RF.</a>
+
+  <div class="nav-links">
+    <a href="#capacidades" class="nav-link">Capacidades</a>
+    <a href="#projetos"    class="nav-link">Projetos</a>
+    <a href="#canal"       class="nav-link">Canal</a>
+    <a href="#contato"     class="nav-link">Contato</a>
+  </div>
+
+  <a href="#contato" class="nav-cta">Contato</a>
+
+  <button id="nav-toggle" onclick="openMobileNav()" aria-label="Abrir menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--cream)" stroke-width="1.5">
+      <line x1="3" y1="6"  x2="21" y2="6"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+</nav>
+
+<main>
+
+  <!-- ████  HERO  ████ ──────────────────────────────── -->
+  <section id="hero">
+    <!-- background circle -->
+    <div class="hero-circle" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="hero-grid">
+
+        <!-- Left: copy -->
+        <div class="reveal">
+          <p class="label" style="margin-bottom:22px">01 — Ricardo Filgueiras</p>
+
+          <h1 class="display" style="font-size:clamp(58px,8.5vw,100px);margin-bottom:20px">
+            ENGENHARIA<br>QUE NÃO<br>SAI DE<br>MODA.
+          </h1>
+
+          <div style="width:52px;height:3px;background:var(--brick);margin-bottom:20px"></div>
+
+          <p class="body-sm" style="max-width:420px;margin-bottom:32px">
+            Data Analyst &amp; AI Specialist. Transformo dados brutos em decisões estratégicas
+            e automatizo o que pode ser automatizado.
+          </p>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a href="#projetos" class="btn btn-brick">Ver projetos →</a>
+            <a href="https://youtube.com/@ricardofilgueiras_datascience" target="_blank" class="btn btn-outline">YouTube</a>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <div class="stat-num">4+</div>
+              <div class="stat-label">anos em dados</div>
+            </div>
+            <div class="v-rule"></div>
+            <div>
+              <div class="stat-num">15+</div>
+              <div class="stat-label">projetos</div>
+            </div>
+            <div class="v-rule"></div>
+            <div>
+              <div class="stat-num">∞</div>
+              <div class="stat-label">linhas de pipeline</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: portrait -->
+        <div class="hero-portrait-wrap reveal" style="transition-delay:.15s">
+          <img src="src/images/perfil.png" alt="Foto de Ricardo Filgueiras" class="hero-portrait">
+          <div class="hero-portrait-grid" aria-hidden="true"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="hero-floor" aria-hidden="true"></div>
+  </section>
+
+  <!-- ████  CAPACIDADES  ████ ──────────────────────── -->
+  <section id="capacidades" class="sec">
+    <div class="container">
+
+      <div class="sec-head reveal">
+        <p class="label">02 — O que eu resolvo</p>
+        <h2 class="display">CAPACIDADES</h2>
+      </div>
+
+      <div class="cap-grid reveal" style="transition-delay:.1s">
+
+        <div class="cap-cell">
+          <p class="cap-num">01</p>
+          <h3 class="cap-title">PIPELINE<br>DE DADOS</h3>
+          <p class="body-sm" style="font-size:12px">Airflow · Spark · Trino · Python. Arquiteturas que escalam sem quebrar.</p>
+          <a href="#projetos" class="cap-arrow">→ projetos</a>
+        </div>
+
+        <div class="cap-cell">
+          <p class="cap-num">02</p>
+          <h3 class="cap-title">AUTOMAÇÃO<br>COM IA</h3>
+          <p class="body-sm" style="font-size:12px">LLMs · Scikit-learn · Integrações API. Ganhos reais de eficiência.</p>
+          <a href="#projetos" class="cap-arrow">→ projetos</a>
+        </div>
+
+        <div class="cap-cell">
+          <p class="cap-num">03</p>
+          <h3 class="cap-title">MULTI-<br>AGENTES</h3>
+          <p class="body-sm" style="font-size:12px">Sistemas autônomos com orquestração de múltiplos agentes de IA.</p>
+          <a href="#projetos" class="cap-arrow">→ projetos</a>
+        </div>
+
+        <div class="cap-cell" style="border-right:none">
+          <p class="cap-num">04</p>
+          <h3 class="cap-title">WEBAPP<br>DJANGO</h3>
+          <p class="body-sm" style="font-size:12px">Django · Docker. Do deploy à visualização data-driven.</p>
+          <a href="#projetos" class="cap-arrow">→ projetos</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ████  PROJETOS  ████ ────────────────────────── -->
+  <section id="projetos" class="sec">
+    <div class="container">
+
+      <div class="sec-head reveal">
+        <p class="label">03 — Cases</p>
+        <h2 class="display">PROJETOS</h2>
+      </div>
+
+      <!-- Project 01 -->
+      <div class="project-card reveal">
+        <div class="project-header">
+          <span class="project-num">projeto 01</span>
+          <span class="project-title">Segmentação de Clientes — Clustering</span>
+        </div>
+        <div class="project-cols">
+          <div class="project-col">
+            <p class="col-label">Problema</p>
+            <p class="body-sm" style="font-size:12px">Base de clientes sem segmentação estratégica dificultava campanhas e retenção.</p>
+          </div>
+          <div class="project-col">
+            <p class="col-label">Solução</p>
+            <p class="body-sm" style="font-size:12px">K-Means clustering + análise RFM em Python com pipeline automatizado de pré-processamento.</p>
+          </div>
+          <div class="project-col">
+            <p class="col-label">Resultado</p>
+            <p class="body-sm" style="font-size:12px">5 segmentos claros com táticas de retenção diferenciadas por grupo.</p>
+          </div>
+        </div>
+        <div class="project-footer">
+          <div class="tag-row">
+            <span class="tag">Python</span><span class="tag">Sklearn</span><span class="tag">Pandas</span>
+          </div>
+          <a href="https://github.com/Ricardo-Filgueiras" target="_blank" class="project-cta">VER →</a>
+        </div>
+      </div>
+
+      <!-- Project 02 -->
+      <div class="project-card reveal" style="transition-delay:.05s">
+        <div class="project-header">
+          <span class="project-num">projeto 02</span>
+          <span class="project-title">Maestro Airflow — Orquestração de Pipelines</span>
+        </div>
+        <div class="project-cols">
+          <div class="project-col">
+            <p class="col-label">Problema</p>
+            <p class="body-sm" style="font-size:12px">Processos manuais e dependentes de intervenção humana para ingestão de dados diários.</p>
+          </div>
+          <div class="project-col">
+            <p class="col-label">Solução</p>
+            <p class="body-sm" style="font-size:12px">DAGs Airflow com monitoramento, retry automático e alertas configurados via Docker.</p>
+          </div>
+          <div class="project-col">
+            <p class="col-label">Resultado</p>
+            <p class="body-sm" style="font-size:12px">Pipeline 100% automatizado com visibilidade em tempo real e zero intervenção manual.</p>
+          </div>
+        </div>
+        <div class="project-footer">
+          <div class="tag-row">
+            <span class="tag">Airflow</span><span class="tag">Docker</span><span class="tag">Python</span>
+          </div>
+          <a href="https://github.com/Ricardo-Filgueiras" target="_blank" class="project-cta">VER →</a>
+        </div>
+      </div>
+
+      <!-- Project 03 -->
+      <div class="project-card reveal" style="transition-delay:.1s">
+        <div class="project-header">
+          <span class="project-num">projeto 03</span>
+          <span class="project-title">AgentesIA — Análise com Multi-Agentes</span>
+        </div>
+        <div class="project-cols">
+          <div class="project-col">
+            <p class="col-label">Problema</p>
+            <p class="body-sm" style="font-size:12px">Análises exploratórias repetitivas consumindo tempo de engenheiros sênior.</p>
+          </div>
+          <div class="project-col">
+            <p class="col-label">Solução</p>
+            <p class="body-sm" style="font-size:12px">Sistema de multi-agentes LLM para análise exploratória e geração automática de relatórios.</p>
+          </div>
+          <div class="project-col">
+            <p class="col-label">Resultado</p>
+            <p class="body-sm" style="font-size:12px">Redução de 70% no tempo gasto em análise exploratória por sprint.</p>
+          </div>
+        </div>
+        <div class="project-footer">
+          <div class="tag-row">
+            <span class="tag">LLMs</span><span class="tag">Python</span><span class="tag">API</span>
+          </div>
+          <a href="https://github.com/Ricardo-Filgueiras" target="_blank" class="project-cta">VER →</a>
+        </div>
+      </div>
+
+      <!-- Projects 04+ (ocultos por padrão) -->
+      <div class="projects-extra" id="projects-extra">
+
+        <div class="project-card reveal" style="transition-delay:.15s">
+          <div class="project-header">
+            <span class="project-num">projeto 04</span>
+            <span class="project-title">Performance Comercial — Power BI</span>
+          </div>
+          <div class="project-cols">
+            <div class="project-col">
+              <p class="col-label">Problema</p>
+              <p class="body-sm" style="font-size:12px">KPIs comerciais espalhados em planilhas sem visão consolidada para tomada de decisão.</p>
+            </div>
+            <div class="project-col">
+              <p class="col-label">Solução</p>
+              <p class="body-sm" style="font-size:12px">Dashboard Power BI com modelagem DAX, conexão automatizada e visual Figma-first.</p>
+            </div>
+            <div class="project-col">
+              <p class="col-label">Resultado</p>
+              <p class="body-sm" style="font-size:12px">Decisões semanais baseadas em dados com visão executiva em tempo real.</p>
+            </div>
+          </div>
+          <div class="project-footer">
+            <div class="tag-row">
+              <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Figma</span>
+            </div>
+            <a href="https://github.com/Ricardo-Filgueiras" target="_blank" class="project-cta">VER →</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Botão mostrar mais -->
+      <div style="margin-top:24px;text-align:center" class="reveal">
+        <button id="btn-mostrar" class="btn-mostrar" onclick="toggleProjetos()">
+          Mostrar mais
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ████  CANAL  ████ ───────────────────────────── -->
+  <section id="canal" class="sec">
+    <div class="container">
+      <div class="canal-grid">
+
+        <div class="reveal">
+          <p class="label">04 — Conteúdo</p>
+          <h2 class="display" style="font-size:clamp(32px,4vw,50px);margin-top:10px;margin-bottom:16px">
+            YOUTUBE<br>COMO<br>PROVA
+          </h2>
+          <p class="body-sm" style="margin-bottom:20px">
+            Demonstrações práticas de IA, dashboards e engenharia de dados aplicados a problemas reais.
+          </p>
+          <a href="https://youtube.com/@ricardofilgueiras_datascience" target="_blank"
+             style="font-family:var(--font-display);font-size:16px;color:var(--brick)">ver canal →</a>
+        </div>
+
+        <div class="vid-grid reveal" style="transition-delay:.1s">
+
+          <a href="https://youtu.be/iiqFbGzBG3k" target="_blank" class="vid-thumb featured">
+            <img src="https://img.youtube.com/vi/iiqFbGzBG3k/hqdefault.jpg" alt="Whisk Labs — Agentes e workflows de IA">
+            <div class="vid-play">
+              <div class="vid-play-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://youtu.be/r_DCwsU74C0" target="_blank" class="vid-thumb">
+            <img src="https://img.youtube.com/vi/r_DCwsU74C0/hqdefault.jpg" alt="Gemini & GEM">
+            <div class="vid-play">
+              <div class="vid-play-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://youtu.be/Wkdw8GNGFPo" target="_blank" class="vid-thumb">
+            <img src="https://img.youtube.com/vi/Wkdw8GNGFPo/hqdefault.jpg" alt="Google Gemini CLI">
+            <div class="vid-play">
+              <div class="vid-play-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://youtu.be/gOZwKwzYl8Y" target="_blank" class="vid-thumb">
+            <img src="https://img.youtube.com/vi/gOZwKwzYl8Y/hqdefault.jpg" alt="Dashboard Design">
+            <div class="vid-play">
+              <div class="vid-play-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ████  QUOTE  ████ ───────────────────────────── -->
+  <section id="quote">
+    <div class="container">
+      <div style="text-align:center" class="reveal">
+        <p class="display" style="font-size:clamp(22px,3.2vw,38px);line-height:1.25">
+          "Dados não estruturados não escalam.<br>
+          <span style="color:var(--brick)">Engenharia de excelência</span> é a base de toda decisão estratégica."
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ████  CONTATO  ████ ────────────────────────── -->
+  <section id="contato" class="sec">
+    <div class="container">
+
+      <!-- social links -->
+      <div class="link-row reveal">
+
+        <a href="https://github.com/Ricardo-Filgueiras" target="_blank" class="link-card">
+          <svg class="link-icon" width="26" height="26" viewBox="0 0 24 24" stroke="none">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span class="link-label">GitHub</span>
+        </a>
+
+        <a href="https://www.linkedin.com/in/ricardo-filgueiras-b4607b232/" target="_blank" class="link-card">
+          <svg class="link-icon" width="26" height="26" viewBox="0 0 24 24" stroke="none">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+          <span class="link-label">LinkedIn</span>
+        </a>
+
+        <a href="https://youtube.com/@ricardofilgueiras_datascience" target="_blank" class="link-card">
+          <svg class="link-icon" width="26" height="26" viewBox="0 0 24 24" stroke="none">
+            <path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/>
+          </svg>
+          <span class="link-label">YouTube</span>
+        </a>
+
+        <a href="src/utils/Ricardo Profile.pdf" download class="link-card">
+          <svg class="link-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          <span class="link-label">Resume</span>
+        </a>
+
+      </div>
+
+      <!-- CTA + form -->
+      <div class="contact-grid">
+
+        <div class="reveal">
+          <p class="label" style="margin-bottom:16px">07 — Contato</p>
+          <h2 class="display" style="font-size:clamp(44px,6vw,80px);margin-bottom:20px">
+            VAMOS<br>CONSTRUIR<br>ALGO?
+          </h2>
+          <div style="width:52px;height:3px;background:var(--brick);margin-bottom:20px"></div>
+          <p class="body-sm" style="margin-bottom:28px">
+            Disponível para desafios em Arquitetura de Dados, Pipelines e integrações de IA Sistêmica.
+          </p>
+          <a href="mailto:ricardofilgueiras70@gmail.com" class="btn btn-brick">
+            Entrar em contato →
+          </a>
+        </div>
+
+        <form class="reveal" style="transition-delay:.15s" action="#" method="POST">
+          <div class="field-row">
+            <input type="text"  name="nome"  placeholder="Nome"  required class="field">
+            <input type="email" name="email" placeholder="Email" required class="field">
+          </div>
+          <textarea name="mensagem" placeholder="Mensagem..." rows="5" required
+                    class="field" style="resize:none;display:block;margin-bottom:2px"></textarea>
+          <button type="submit" class="btn btn-brick btn-submit">Enviar Mensagem →</button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ─── FOOTER ─────────────────────────────────────── -->
+<footer>
+  <span class="nav-logo" style="font-size:20px">RF.</span>
+  <span class="footer-copy">Ricardo Filgueiras &copy; 2025</span>
+  <span class="footer-copy">Data Analyst &amp; AI Specialist</span>
+</footer>
+
+<script>
+  // ── Scroll reveal ──────────────────────────────────
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); }),
+    { threshold: 0.08 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ── Nav on scroll ──────────────────────────────────
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  // ── Mobile nav ─────────────────────────────────────
+  function openMobileNav()  { document.getElementById('mobile-nav').classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeMobileNav() { document.getElementById('mobile-nav').classList.remove('open'); document.body.style.overflow = ''; }
+
+  // ── Mostrar mais projetos ───────────────────────────
+  function toggleProjetos() {
+    const extra = document.getElementById('projects-extra');
+    const btn   = document.getElementById('btn-mostrar');
+    const isOpen = extra.classList.toggle('open');
+    btn.classList.toggle('open', isOpen);
+    btn.childNodes[0].textContent = isOpen ? 'Mostrar menos ' : 'Mostrar mais ';
+    if (isOpen) {
+      extra.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    }
+  }
+</script>
+
+</body>
+</html>
