@@ -7,31 +7,41 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Space+Grotesk:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 
   <style>
     /* ─── DESIGN TOKENS ─────────────────────────────── */
     :root {
-      --bg-deep:    #0d0a08;
-      --bg-mid:     #131008;
-      --bg-card:    #1c1410;
-      --bg-lift:    #241a12;
+      /* ── Paleta semântica ── */
+      --bg:      #0D0F12;
+      --surface: #15181D;
+      --ink:     #F5F4F0;
+      --muted:   #9AA1AC;
+      --accent:  #FF4B36;
+      --data:    #43D9A3;
+      --line:    rgba(245,244,240,0.10);
 
-      --brick:      #C0523A;
-      --brick-lit:  #d4604a;
-      --brick-dim:  rgba(192,82,58,.45);
-      --brick-fog:  rgba(192,82,58,.08);
+      /* ── Aliases para compatibilidade com todo o CSS existente ── */
+      --bg-deep:     var(--bg);
+      --bg-mid:      var(--surface);
+      --bg-card:     #1e2128;
+      --bg-lift:     #262a32;
 
-      --cream:      #ede5de;
-      --cream-dim:  rgba(237,229,222,.5);
-      --cream-ghost:rgba(237,229,222,.07);
+      --brick:       var(--accent);
+      --brick-lit:   #ff6b59;
+      --brick-dim:   rgba(255,75,54,.45);
+      --brick-fog:   rgba(255,75,54,.08);
 
-      --line:       rgba(255,255,255,.06);
-      --line-mid:   rgba(255,255,255,.1);
+      --cream:       var(--ink);
+      --cream-dim:   var(--muted);
+      --cream-ghost: rgba(245,244,240,.07);
+      --line-mid:    rgba(245,244,240,.16);
 
-      --font-display: 'Caveat', cursive;
-      --font-body:    'Space Grotesk', sans-serif;
-      --font-mono:    'Space Mono', monospace;
+      /* ── Tipografia ── */
+      --font-display: 'Space Grotesk', sans-serif;   /* headlines */
+      --font-body:    'Inter', sans-serif;            /* corpo */
+      --font-mono:    'IBM Plex Mono', monospace;     /* labels / técnico */
     }
 
     /* ─── RESET ─────────────────────────────────────── */
@@ -64,7 +74,8 @@
     .display {
       font-family: var(--font-display);
       font-weight: 700;
-      line-height: .87;
+      line-height: .92;
+      letter-spacing: -.02em;
       color: var(--cream);
     }
     .body-sm {
@@ -100,7 +111,7 @@
     }
     #nav.scrolled {
       padding: 14px 40px;
-      background: rgba(13,10,8,.9);
+      background: rgba(13,15,18,.92);
       backdrop-filter: blur(16px);
       border-bottom-color: var(--line);
     }
@@ -164,26 +175,36 @@
       position: relative;
       overflow: hidden;
     }
+
+    /* video background */
+    .hero-video-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      opacity: .45;
+      mix-blend-mode: screen;
+    }
+    /* dark gradient overlay so text stays legible */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(13,10,8,.92) 35%, rgba(13,10,8,.3) 100%),
+        linear-gradient(to top,   rgba(13,10,8,.8)  0%,  transparent      40%);
+      z-index: 1;
+    }
+
     .hero-grid {
       display: grid;
-      grid-template-columns: 1fr 420px;
-      gap: 64px;
+      grid-template-columns: 1fr 460px;
+      gap: 48px;
       align-items: center;
       width: 100%;
       position: relative;
       z-index: 2;
-    }
-    .hero-circle {
-      position: absolute;
-      width: 480px;
-      height: 480px;
-      border-radius: 50%;
-      background: var(--brick);
-      right: -60px;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 1;
-      opacity: .82;
     }
     .hero-stats {
       display: flex;
@@ -207,32 +228,37 @@
       color: var(--cream-dim);
       margin-top: 2px;
     }
-    .hero-portrait-wrap {
+
+    /* 3D model viewer */
+    .hero-model-wrap {
       position: relative;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
       z-index: 2;
+      height: 520px;
     }
-    .hero-portrait {
+    model-viewer {
       width: 100%;
-      max-width: 380px;
-      object-fit: cover;
-      filter: grayscale(15%);
-      position: relative;
-      z-index: 2;
+      height: 100%;
+      background: transparent;
+      --progress-bar-color: transparent;
+      --progress-mask: transparent;
     }
-    .hero-portrait-grid {
+    /* subtle vignette under the bust */
+    .hero-model-wrap::after {
+      content: '';
       position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(
-        0deg,
-        transparent, transparent 39px,
-        rgba(237,229,222,.04) 40px
-      );
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70%;
+      height: 60px;
+      background: radial-gradient(ellipse at center, rgba(192,82,58,.18) 0%, transparent 70%);
       pointer-events: none;
       z-index: 3;
     }
+
     .hero-floor { position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: var(--line); }
 
     /* ─── SECTIONS SHARED ────────────────────────────── */
@@ -526,8 +552,7 @@
       .nav-links, .nav-cta { display: none; }
       #nav-toggle { display: block; }
       .hero-grid { grid-template-columns: 1fr; gap: 0; }
-      .hero-circle { width: 280px; height: 280px; right: -50px; top: 60%; }
-      .hero-portrait-wrap { display: none; }
+      .hero-model-wrap { display: none; }
       .hero-stats { gap: 20px; }
       .cap-grid { grid-template-columns: 1fr 1fr; }
       .cap-cell { border-bottom: 1px solid var(--line); }
@@ -596,8 +621,13 @@
 
   <!-- ████  HERO  ████ ──────────────────────────────── -->
   <section id="hero">
-    <!-- background circle -->
-    <div class="hero-circle" aria-hidden="true"></div>
+
+    <!-- plasma sphere video background -->
+    <video class="hero-video-bg" autoplay muted loop playsinline preload="auto"
+           aria-hidden="true">
+      <source src=".agents/design/Plasma_sphere_fast_horizontal_pan_202606302142.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay" aria-hidden="true"></div>
 
     <div class="container">
       <div class="hero-grid">
@@ -640,10 +670,24 @@
           </div>
         </div>
 
-        <!-- Right: portrait -->
-        <div class="hero-portrait-wrap reveal" style="transition-delay:.15s">
-          <img src="src/images/perfil.png" alt="Foto de Ricardo Filgueiras" class="hero-portrait">
-          <div class="hero-portrait-grid" aria-hidden="true"></div>
+        <!-- Right: 3D bust — coloque o .glb baixado do Meshy em src/model/bust.glb -->
+        <div class="hero-model-wrap reveal" style="transition-delay:.15s">
+          <model-viewer
+            src="src/model/bust.glb"
+            alt="Busto clássico 3D"
+            auto-rotate
+            auto-rotate-delay="0"
+            rotation-per-second="12deg"
+            camera-controls
+            interaction-prompt="none"
+            shadow-intensity="0"
+            exposure="1.1"
+            camera-orbit="0deg 80deg 105%"
+            min-camera-orbit="auto 40deg auto"
+            max-camera-orbit="auto 100deg auto"
+            environment-image="neutral"
+            style="--poster-color: transparent">
+          </model-viewer>
         </div>
 
       </div>
