@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 
   <style>
     /* ─── DESIGN TOKENS ─────────────────────────────── */
@@ -176,26 +175,27 @@
       overflow: hidden;
     }
 
-    /* video background */
-    .hero-video-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 0;
-      opacity: .45;
-      mix-blend-mode: screen;
+    /* availability badge */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--brick);
+      border: 1px solid var(--brick-dim);
+      padding: 6px 12px;
+      margin-bottom: 22px;
     }
-    /* dark gradient overlay so text stays legible */
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(to right, rgba(13,10,8,.92) 35%, rgba(13,10,8,.3) 100%),
-        linear-gradient(to top,   rgba(13,10,8,.8)  0%,  transparent      40%);
-      z-index: 1;
+    .badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--brick);
+      animation: pulse 2s ease-in-out infinite;
     }
+    @keyframes pulse { 50% { opacity: .25; } }
 
     .hero-grid {
       display: grid;
@@ -229,7 +229,7 @@
       margin-top: 2px;
     }
 
-    /* 3D model viewer */
+    /* terminal card (lado direito do hero) */
     .hero-model-wrap {
       position: relative;
       display: flex;
@@ -238,14 +238,50 @@
       z-index: 2;
       height: 520px;
     }
-    model-viewer {
+    .term-card {
       width: 100%;
-      height: 100%;
-      background: transparent;
-      --progress-bar-color: transparent;
-      --progress-mask: transparent;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
     }
-    /* subtle vignette under the bust */
+    .term-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .term-dots { display: flex; gap: 6px; }
+    .term-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--brick-dim); }
+    .term-dot:first-child { background: var(--brick); }
+    .term-title {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+    }
+    .term-body {
+      padding: 20px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.9;
+      color: var(--cream);
+      white-space: pre-wrap;
+      min-height: 260px;
+    }
+    .term-body .kw  { color: var(--brick); }
+    .term-body .str { color: var(--data); }
+    .term-body .cm  { color: var(--cream-dim); }
+    .term-cursor {
+      display: inline-block;
+      width: 7px; height: 14px;
+      background: var(--brick);
+      vertical-align: -2px;
+      animation: blink 1s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    /* subtle vignette under the terminal */
     .hero-model-wrap::after {
       content: '';
       position: absolute;
@@ -262,12 +298,12 @@
     .hero-floor { position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: var(--line); }
 
     /* ─── SECTIONS SHARED ────────────────────────────── */
-    .sec { padding: 80px 0; }
+    .sec { min-height: 100vh; display: flex; align-items: center; padding: 80px 0; }
     .sec-head { margin-bottom: 40px; }
     .sec-head .display { font-size: clamp(36px,4.5vw,60px); margin-top: 10px; }
 
-    /* ─── CAPACIDADES ────────────────────────────────── */
-    #capacidades { background: var(--bg-mid); border-top: 1px solid var(--line); }
+    /* ─── SERVIÇOS ───────────────────────────────────── */
+    #servicos { background: var(--bg-mid); border-top: 1px solid var(--line); }
     .cap-grid {
       display: grid;
       grid-template-columns: repeat(4,1fr);
@@ -293,15 +329,17 @@
       color: var(--cream);
       margin-bottom: 12px;
     }
-    .cap-arrow {
-      font-family: var(--font-display);
-      font-size: 15px;
+    .svc-proof {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
       color: var(--brick);
       margin-top: 16px;
       display: inline-block;
       transition: letter-spacing .2s;
     }
-    .cap-cell:hover .cap-arrow { letter-spacing: .05em; }
+    .cap-cell:hover .svc-proof { letter-spacing: .14em; }
 
     /* ─── PROJETOS ───────────────────────────────────── */
     #projetos { background: var(--bg-deep); border-top: 1px solid var(--line); }
@@ -313,11 +351,16 @@
     .project-card:hover { border-color: var(--brick-dim); }
     .project-header {
       padding: 18px 24px;
-      border-bottom: 1px solid var(--line);
       display: flex;
       align-items: baseline;
+      justify-content: space-between;
       gap: 16px;
+      cursor: pointer;
     }
+    .project-card.open .project-header { border-bottom: 1px solid var(--line); }
+    .project-header-left { display: flex; align-items: baseline; gap: 16px; }
+    .project-chevron { transition: transform .35s ease; flex-shrink: 0; color: var(--brick); }
+    .project-card.open .project-chevron { transform: rotate(180deg); }
     .project-num {
       font-family: var(--font-mono);
       font-size: 9px;
@@ -371,26 +414,9 @@
     }
     .project-cta:hover { letter-spacing: .04em; }
 
-    /* ─── PROJETOS — mostrar mais ────────────────────── */
-    .projects-extra { display: none; }
-    .projects-extra.open { display: block; }
-    .btn-mostrar {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-display);
-      font-size: 17px;
-      font-weight: 700;
-      padding: 10px 26px;
-      border: 1px solid var(--line-mid);
-      color: var(--cream-dim);
-      background: transparent;
-      cursor: pointer;
-      transition: border-color .2s, color .2s;
-    }
-    .btn-mostrar:hover { border-color: var(--brick-dim); color: var(--cream); }
-    .btn-mostrar svg { transition: transform .35s ease; }
-    .btn-mostrar.open svg { transform: rotate(180deg); }
+    /* ─── PROJETOS — acordeão ─────────────────────────── */
+    .project-body { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+    .project-card.open .project-body { max-height: 600px; }
 
     /* ─── CANAL ──────────────────────────────────────── */
     #canal { background: var(--bg-mid); border-top: 1px solid var(--line); }
@@ -439,6 +465,9 @@
 
     /* ─── QUOTE ──────────────────────────────────────── */
     #quote {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
       padding: 72px 0;
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
@@ -503,6 +532,30 @@
       width: 100%;
       font-size: 17px;
       cursor: pointer;
+    }
+    .poll-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .poll-opt {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      background: transparent;
+      border: 1px solid var(--line-mid);
+      color: var(--cream-dim);
+      cursor: pointer;
+      transition: border-color .2s, color .2s, background .2s;
+    }
+    .poll-opt:hover { border-color: var(--brick-dim); color: var(--cream); }
+    .poll-opt.sel { border-color: var(--brick); color: var(--brick); background: var(--brick-fog); }
+    .stack-row {
+      margin-top: 64px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
     }
 
     /* ─── FOOTER ─────────────────────────────────────── */
@@ -589,7 +642,7 @@
     </svg>
   </button>
   <a href="#hero"         class="mobile-nav-link" onclick="closeMobileNav()">Início</a>
-  <a href="#capacidades"  class="mobile-nav-link" onclick="closeMobileNav()">Capacidades</a>
+  <a href="#servicos"     class="mobile-nav-link" onclick="closeMobileNav()">Serviços</a>
   <a href="#projetos"     class="mobile-nav-link" onclick="closeMobileNav()">Projetos</a>
   <a href="#canal"        class="mobile-nav-link" onclick="closeMobileNav()">Canal</a>
   <a href="#contato"      class="mobile-nav-link" onclick="closeMobileNav()">Contato</a>
@@ -600,7 +653,7 @@
   <a href="#hero" class="nav-logo">RF.</a>
 
   <div class="nav-links">
-    <a href="#capacidades" class="nav-link">Capacidades</a>
+    <a href="#servicos"    class="nav-link">Serviços</a>
     <a href="#projetos"    class="nav-link">Projetos</a>
     <a href="#canal"       class="nav-link">Canal</a>
     <a href="#contato"     class="nav-link">Contato</a>
@@ -622,18 +675,13 @@
   <!-- ████  HERO  ████ ──────────────────────────────── -->
   <section id="hero">
 
-    <!-- plasma sphere video background -->
-    <video class="hero-video-bg" autoplay muted loop playsinline preload="auto"
-           aria-hidden="true">
-      <source src=".agents/design/Plasma_sphere_fast_horizontal_pan_202606302142.mp4" type="video/mp4">
-    </video>
-    <div class="hero-overlay" aria-hidden="true"></div>
-
     <div class="container">
       <div class="hero-grid">
 
         <!-- Left: copy -->
         <div class="reveal">
+          <div class="hero-badge"><span class="badge-dot"></span>Disponível para projetos — Q3 2026</div>
+
           <p class="label" style="margin-bottom:22px">01 — Ricardo Filgueiras</p>
 
           <h1 class="display" style="font-size:clamp(58px,8.5vw,100px);margin-bottom:20px">
@@ -643,8 +691,8 @@
           <div style="width:52px;height:3px;background:var(--brick);margin-bottom:20px"></div>
 
           <p class="body-sm" style="max-width:420px;margin-bottom:32px">
-            Data Analyst &amp; AI Specialist. Transformo dados brutos em decisões estratégicas
-            e automatizo o que pode ser automatizado.
+            Pipelines, agentes de IA e webapps full stack Python —
+            do dado bruto à decisão estratégica.
           </p>
 
           <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -670,24 +718,24 @@
           </div>
         </div>
 
-        <!-- Right: 3D bust — coloque o .glb baixado do Meshy em src/model/bust.glb -->
+        <!-- Right: terminal card -->
         <div class="hero-model-wrap reveal" style="transition-delay:.15s">
-          <model-viewer
-            src="src/model/bust.glb"
-            alt="Busto clássico 3D"
-            auto-rotate
-            auto-rotate-delay="0"
-            rotation-per-second="12deg"
-            camera-controls
-            interaction-prompt="none"
-            shadow-intensity="0"
-            exposure="1.1"
-            camera-orbit="0deg 80deg 105%"
-            min-camera-orbit="auto 40deg auto"
-            max-camera-orbit="auto 100deg auto"
-            environment-image="neutral"
-            style="--poster-color: transparent">
-          </model-viewer>
+          <div class="term-card">
+            <div class="term-head">
+              <div class="term-dots"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span></div>
+              <span class="term-title">pipeline.py</span>
+            </div>
+            <div class="term-body" id="term-code"><p><span class="kw">class</span> MotorDeDecisao:</p>
+<p>    <span class="kw">def</span> __init__(self, dados_brutos):</p>
+<p>        self.pipeline = Orquestrador()</p>
+<p>        self.agentes  = MultiAgentes()</p>
+<p> </p>
+<p>    <span class="kw">def</span> executar(self):</p>
+<p>        <span class="kw">return</span> self.pipeline.transformar(</p>
+<p>            dados_brutos, em=<span class="str">'decisões'</span>)</p>
+<p> </p>
+<p><span class="cm"># status: deploy ok — rodando 24/7</span> <span class="term-cursor" id="term-cursor"></span></p></div>
+          </div>
         </div>
 
       </div>
@@ -696,43 +744,43 @@
     <div class="hero-floor" aria-hidden="true"></div>
   </section>
 
-  <!-- ████  CAPACIDADES  ████ ──────────────────────── -->
-  <section id="capacidades" class="sec">
+  <!-- ████  SERVIÇOS  ████ ─────────────────────────── -->
+  <section id="servicos" class="sec">
     <div class="container">
 
       <div class="sec-head reveal">
-        <p class="label">02 — O que eu resolvo</p>
-        <h2 class="display">CAPACIDADES</h2>
+        <p class="label">02 — O que eu ofereço</p>
+        <h2 class="display">SERVIÇOS</h2>
       </div>
 
       <div class="cap-grid reveal" style="transition-delay:.1s">
 
         <div class="cap-cell">
           <p class="cap-num">01</p>
-          <h3 class="cap-title">PIPELINE<br>DE DADOS</h3>
-          <p class="body-sm" style="font-size:12px">Airflow · Spark · Trino · Python. Arquiteturas que escalam sem quebrar.</p>
-          <a href="#projetos" class="cap-arrow">→ projetos</a>
+          <h3 class="cap-title">PIPELINE &amp;<br>ENGENHARIA<br>DE DADOS</h3>
+          <p class="body-sm" style="font-size:12px">Airflow · Spark · Python. Arquiteturas que escalam sem quebrar.</p>
+          <a href="#projetos" class="svc-proof">prova → maestro airflow</a>
         </div>
 
         <div class="cap-cell">
           <p class="cap-num">02</p>
-          <h3 class="cap-title">AUTOMAÇÃO<br>COM IA</h3>
-          <p class="body-sm" style="font-size:12px">LLMs · Scikit-learn · Integrações API. Ganhos reais de eficiência.</p>
-          <a href="#projetos" class="cap-arrow">→ projetos</a>
+          <h3 class="cap-title">AUTOMAÇÃO<br>COM AGENTES<br>DE IA</h3>
+          <p class="body-sm" style="font-size:12px">LLMs, multi-agentes e integrações que executam, decidem e reportam.</p>
+          <a href="#projetos" class="svc-proof">prova → agentesia</a>
         </div>
 
         <div class="cap-cell">
           <p class="cap-num">03</p>
-          <h3 class="cap-title">MULTI-<br>AGENTES</h3>
-          <p class="body-sm" style="font-size:12px">Sistemas autônomos com orquestração de múltiplos agentes de IA.</p>
-          <a href="#projetos" class="cap-arrow">→ projetos</a>
+          <h3 class="cap-title">WEBAPPS<br>FULL STACK<br>PYTHON</h3>
+          <p class="body-sm" style="font-size:12px">Django · Docker. Do protótipo ao deploy, com visual data-driven.</p>
+          <a href="#projetos" class="svc-proof">prova → performance comercial</a>
         </div>
 
         <div class="cap-cell" style="border-right:none">
           <p class="cap-num">04</p>
-          <h3 class="cap-title">WEBAPP<br>DJANGO</h3>
-          <p class="body-sm" style="font-size:12px">Django · Docker. Do deploy à visualização data-driven.</p>
-          <a href="#projetos" class="cap-arrow">→ projetos</a>
+          <h3 class="cap-title">CONTEÚDO &amp;<br>FUNIL DE<br>DADOS</h3>
+          <p class="body-sm" style="font-size:12px">Funis e conteúdo técnico fundamentados em análise, não em achismo.</p>
+          <a href="#canal" class="svc-proof">prova → canal youtube</a>
         </div>
 
       </div>
@@ -749,97 +797,122 @@
       </div>
 
       <!-- Project 01 -->
-      <div class="project-card reveal">
-        <div class="project-header">
-          <span class="project-num">projeto 01</span>
-          <span class="project-title">Segmentação de Clientes — Clustering</span>
+      <div class="project-card open reveal">
+        <div class="project-header" onclick="toggleProjeto(this)" role="button" aria-expanded="true">
+          <div class="project-header-left">
+            <span class="project-num">projeto 01</span>
+            <span class="project-title">Segmentação de Clientes — Clustering</span>
+          </div>
+          <svg class="project-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
         </div>
-        <div class="project-cols">
-          <div class="project-col">
-            <p class="col-label">Problema</p>
-            <p class="body-sm" style="font-size:12px">Base de clientes sem segmentação estratégica dificultava campanhas e retenção.</p>
+        <div class="project-body">
+          <div class="project-cols">
+            <div class="project-col">
+              <p class="col-label">Problema</p>
+              <p class="body-sm" style="font-size:12px">Base de clientes sem segmentação estratégica dificultava campanhas e retenção.</p>
+            </div>
+            <div class="project-col">
+              <p class="col-label">Solução</p>
+              <p class="body-sm" style="font-size:12px">K-Means clustering + análise RFM em Python com pipeline automatizado de pré-processamento.</p>
+            </div>
+            <div class="project-col">
+              <p class="col-label">Resultado</p>
+              <p class="body-sm" style="font-size:12px">5 segmentos claros com táticas de retenção diferenciadas por grupo.</p>
+            </div>
           </div>
-          <div class="project-col">
-            <p class="col-label">Solução</p>
-            <p class="body-sm" style="font-size:12px">K-Means clustering + análise RFM em Python com pipeline automatizado de pré-processamento.</p>
+          <div class="project-footer">
+            <div class="tag-row">
+              <span class="tag">Python</span><span class="tag">Sklearn</span><span class="tag">Pandas</span>
+            </div>
+            <a href="https://github.com/Ricardo-Filgueiras" target="_blank" class="project-cta">VER →</a>
           </div>
-          <div class="project-col">
-            <p class="col-label">Resultado</p>
-            <p class="body-sm" style="font-size:12px">5 segmentos claros com táticas de retenção diferenciadas por grupo.</p>
-          </div>
-        </div>
-        <div class="project-footer">
-          <div class="tag-row">
-            <span class="tag">Python</span><span class="tag">Sklearn</span><span class="tag">Pandas</span>
-          </div>
-          <a href="https://github.com/Ricardo-Filgueiras" target="_blank" class="project-cta">VER →</a>
         </div>
       </div>
 
       <!-- Project 02 -->
       <div class="project-card reveal" style="transition-delay:.05s">
-        <div class="project-header">
-          <span class="project-num">projeto 02</span>
-          <span class="project-title">Maestro Airflow — Orquestração de Pipelines</span>
+        <div class="project-header" onclick="toggleProjeto(this)" role="button" aria-expanded="false">
+          <div class="project-header-left">
+            <span class="project-num">projeto 02</span>
+            <span class="project-title">Maestro Airflow — Orquestração de Pipelines</span>
+          </div>
+          <svg class="project-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
         </div>
-        <div class="project-cols">
-          <div class="project-col">
-            <p class="col-label">Problema</p>
-            <p class="body-sm" style="font-size:12px">Processos manuais e dependentes de intervenção humana para ingestão de dados diários.</p>
+        <div class="project-body">
+          <div class="project-cols">
+            <div class="project-col">
+              <p class="col-label">Problema</p>
+              <p class="body-sm" style="font-size:12px">Processos manuais e dependentes de intervenção humana para ingestão de dados diários.</p>
+            </div>
+            <div class="project-col">
+              <p class="col-label">Solução</p>
+              <p class="body-sm" style="font-size:12px">DAGs Airflow com monitoramento, retry automático e alertas configurados via Docker.</p>
+            </div>
+            <div class="project-col">
+              <p class="col-label">Resultado</p>
+              <p class="body-sm" style="font-size:12px">Pipeline 100% automatizado com visibilidade em tempo real e zero intervenção manual.</p>
+            </div>
           </div>
-          <div class="project-col">
-            <p class="col-label">Solução</p>
-            <p class="body-sm" style="font-size:12px">DAGs Airflow com monitoramento, retry automático e alertas configurados via Docker.</p>
+          <div class="project-footer">
+            <div class="tag-row">
+              <span class="tag">Airflow</span><span class="tag">Docker</span><span class="tag">Python</span>
+            </div>
+            <a href="https://github.com/Ricardo-Filgueiras" target="_blank" class="project-cta">VER →</a>
           </div>
-          <div class="project-col">
-            <p class="col-label">Resultado</p>
-            <p class="body-sm" style="font-size:12px">Pipeline 100% automatizado com visibilidade em tempo real e zero intervenção manual.</p>
-          </div>
-        </div>
-        <div class="project-footer">
-          <div class="tag-row">
-            <span class="tag">Airflow</span><span class="tag">Docker</span><span class="tag">Python</span>
-          </div>
-          <a href="https://github.com/Ricardo-Filgueiras" target="_blank" class="project-cta">VER →</a>
         </div>
       </div>
 
       <!-- Project 03 -->
       <div class="project-card reveal" style="transition-delay:.1s">
-        <div class="project-header">
-          <span class="project-num">projeto 03</span>
-          <span class="project-title">AgentesIA — Análise com Multi-Agentes</span>
+        <div class="project-header" onclick="toggleProjeto(this)" role="button" aria-expanded="false">
+          <div class="project-header-left">
+            <span class="project-num">projeto 03</span>
+            <span class="project-title">AgentesIA — Análise com Multi-Agentes</span>
+          </div>
+          <svg class="project-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
         </div>
-        <div class="project-cols">
-          <div class="project-col">
-            <p class="col-label">Problema</p>
-            <p class="body-sm" style="font-size:12px">Análises exploratórias repetitivas consumindo tempo de engenheiros sênior.</p>
+        <div class="project-body">
+          <div class="project-cols">
+            <div class="project-col">
+              <p class="col-label">Problema</p>
+              <p class="body-sm" style="font-size:12px">Análises exploratórias repetitivas consumindo tempo de engenheiros sênior.</p>
+            </div>
+            <div class="project-col">
+              <p class="col-label">Solução</p>
+              <p class="body-sm" style="font-size:12px">Sistema de multi-agentes LLM para análise exploratória e geração automática de relatórios.</p>
+            </div>
+            <div class="project-col">
+              <p class="col-label">Resultado</p>
+              <p class="body-sm" style="font-size:12px">Redução de 70% no tempo gasto em análise exploratória por sprint.</p>
+            </div>
           </div>
-          <div class="project-col">
-            <p class="col-label">Solução</p>
-            <p class="body-sm" style="font-size:12px">Sistema de multi-agentes LLM para análise exploratória e geração automática de relatórios.</p>
+          <div class="project-footer">
+            <div class="tag-row">
+              <span class="tag">LLMs</span><span class="tag">Python</span><span class="tag">API</span>
+            </div>
+            <a href="https://github.com/Ricardo-Filgueiras" target="_blank" class="project-cta">VER →</a>
           </div>
-          <div class="project-col">
-            <p class="col-label">Resultado</p>
-            <p class="body-sm" style="font-size:12px">Redução de 70% no tempo gasto em análise exploratória por sprint.</p>
-          </div>
-        </div>
-        <div class="project-footer">
-          <div class="tag-row">
-            <span class="tag">LLMs</span><span class="tag">Python</span><span class="tag">API</span>
-          </div>
-          <a href="https://github.com/Ricardo-Filgueiras" target="_blank" class="project-cta">VER →</a>
         </div>
       </div>
 
-      <!-- Projects 04+ (ocultos por padrão) -->
-      <div class="projects-extra" id="projects-extra">
-
-        <div class="project-card reveal" style="transition-delay:.15s">
-          <div class="project-header">
+      <!-- Project 04 -->
+      <div class="project-card reveal" style="transition-delay:.15s">
+        <div class="project-header" onclick="toggleProjeto(this)" role="button" aria-expanded="false">
+          <div class="project-header-left">
             <span class="project-num">projeto 04</span>
             <span class="project-title">Performance Comercial — Power BI</span>
           </div>
+          <svg class="project-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+        <div class="project-body">
           <div class="project-cols">
             <div class="project-col">
               <p class="col-label">Problema</p>
@@ -861,17 +934,6 @@
             <a href="https://github.com/Ricardo-Filgueiras" target="_blank" class="project-cta">VER →</a>
           </div>
         </div>
-
-      </div>
-
-      <!-- Botão mostrar mais -->
-      <div style="margin-top:24px;text-align:center" class="reveal">
-        <button id="btn-mostrar" class="btn-mostrar" onclick="toggleProjetos()">
-          Mostrar mais
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="6 9 12 15 18 9"/>
-          </svg>
-        </button>
       </div>
 
     </div>
@@ -993,7 +1055,7 @@
       <div class="contact-grid">
 
         <div class="reveal">
-          <p class="label" style="margin-bottom:16px">07 — Contato</p>
+          <p class="label" style="margin-bottom:16px">05 — Contato</p>
           <h2 class="display" style="font-size:clamp(44px,6vw,80px);margin-bottom:20px">
             VAMOS<br>CONSTRUIR<br>ALGO?
           </h2>
@@ -1007,6 +1069,12 @@
         </div>
 
         <form class="reveal" style="transition-delay:.15s" action="#" method="POST">
+          <p class="label" style="margin-bottom:12px">Qual seu principal desafio?</p>
+          <div class="poll-row">
+            <button type="button" class="poll-opt" onclick="selectDesafio(this, 'Quero automatizar processos com agentes de IA. Contexto: ')">Automatizar com IA</button>
+            <button type="button" class="poll-opt" onclick="selectDesafio(this, 'Preciso estruturar dados e pipelines. Contexto: ')">Dados &amp; pipelines</button>
+            <button type="button" class="poll-opt" onclick="selectDesafio(this, 'Quero criar um produto ou webapp. Contexto: ')">Produto / webapp</button>
+          </div>
           <div class="field-row">
             <input type="text"  name="nome"  placeholder="Nome"  required class="field">
             <input type="email" name="email" placeholder="Email" required class="field">
@@ -1017,6 +1085,9 @@
         </form>
 
       </div>
+
+      <p class="stack-row reveal">Python · Django · Airflow · Spark · LLMs · Power BI</p>
+
     </div>
   </section>
 
@@ -1047,17 +1118,44 @@
   function openMobileNav()  { document.getElementById('mobile-nav').classList.add('open'); document.body.style.overflow = 'hidden'; }
   function closeMobileNav() { document.getElementById('mobile-nav').classList.remove('open'); document.body.style.overflow = ''; }
 
-  // ── Mostrar mais projetos ───────────────────────────
-  function toggleProjetos() {
-    const extra = document.getElementById('projects-extra');
-    const btn   = document.getElementById('btn-mostrar');
-    const isOpen = extra.classList.toggle('open');
-    btn.classList.toggle('open', isOpen);
-    btn.childNodes[0].textContent = isOpen ? 'Mostrar menos ' : 'Mostrar mais ';
-    if (isOpen) {
-      extra.querySelectorAll('.reveal').forEach(el => io.observe(el));
-    }
+  // ── Terminal do hero (revela linha a linha) ─────────
+  const termLines  = [...document.querySelectorAll('#term-code p')];
+  const termCursor = document.getElementById('term-cursor');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    termLines.forEach(l => l.style.visibility = 'hidden');
+    let termIdx = 0;
+    const typeNextLine = () => {
+      if (termIdx >= termLines.length) return;
+      const line = termLines[termIdx++];
+      line.style.visibility = 'visible';
+      line.appendChild(termCursor);
+      setTimeout(typeNextLine, 380);
+    };
+    setTimeout(typeNextLine, 600);
   }
+
+  // ── Pesquisa qualificadora do contato ────────────────
+  const selectDesafio = (btn, texto) => {
+    document.querySelectorAll('.poll-opt').forEach(b => b.classList.remove('sel'));
+    btn.classList.add('sel');
+    const msg = document.querySelector('textarea[name="mensagem"]');
+    msg.value = texto;
+    msg.focus();
+  };
+
+  // ── Acordeão de projetos ─────────────────────────────
+  const toggleProjeto = (headerEl) => {
+    const card = headerEl.closest('.project-card');
+    const wasOpen = card.classList.contains('open');
+    document.querySelectorAll('#projetos .project-card.open').forEach(c => {
+      c.classList.remove('open');
+      c.querySelector('.project-header').setAttribute('aria-expanded', 'false');
+    });
+    if (!wasOpen) {
+      card.classList.add('open');
+      headerEl.setAttribute('aria-expanded', 'true');
+    }
+  };
 </script>
 
 </body>
