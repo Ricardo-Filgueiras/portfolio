@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ricardo Filgueiras — Engenharia de Dados & IA</title>
+  <meta name="description" content="Ricardo Filgueiras — Engenheiro de Dados & Especialista em IA. Pipelines, agentes de IA e webapps full stack Python.">
+  <title>Ricardo Filgueiras — Engenharia de Dados &amp; IA</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" as="style">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
@@ -24,8 +26,8 @@
       /* ── Aliases para compatibilidade com todo o CSS existente ── */
       --bg-deep:     var(--bg);
       --bg-mid:      var(--surface);
-      --bg-card:     #1e2128;
-      --bg-lift:     #262a32;
+      --bg-card:     var(--surface);
+      --bg-lift:     #1e2128;
 
       --brick:       var(--accent);
       --brick-lit:   #ff6b59;
@@ -45,7 +47,7 @@
 
     /* ─── RESET ─────────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; touch-action: manipulation; }
     body {
       background: var(--bg-deep);
       color: var(--cream);
@@ -56,6 +58,28 @@
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
 
+    /* ─── FOCUS VISIBLE (a11y) ────────────────────────── */
+    :focus-visible {
+      outline: 2px solid var(--brick);
+      outline-offset: 2px;
+    }
+    :focus:not(:focus-visible) { outline: none; }
+
+    /* ─── SKIP LINK (a11y) ────────────────────────────── */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 16px;
+      background: var(--brick);
+      color: var(--cream);
+      padding: 8px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      z-index: 200;
+      transition: top .2s;
+    }
+    .skip-link:focus { top: 8px; }
+
     /* ─── SCROLLBAR ──────────────────────────────────── */
     ::-webkit-scrollbar { width: 4px; }
     ::-webkit-scrollbar-track  { background: var(--bg-deep); }
@@ -65,10 +89,10 @@
     /* ─── UTILITY TYPES ──────────────────────────────── */
     .label {
       font-family: var(--font-mono);
-      font-size: 9px;
-      letter-spacing: .32em;
+      font-size: 10px;
+      letter-spacing: .15em;
       text-transform: uppercase;
-      color: var(--brick-dim);
+      color: var(--brick);
     }
     .display {
       font-family: var(--font-display);
@@ -78,7 +102,7 @@
       color: var(--cream);
     }
     .body-sm {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--cream-dim);
       line-height: 1.75;
     }
@@ -127,7 +151,10 @@
       letter-spacing: .22em;
       text-transform: uppercase;
       color: var(--cream-dim);
-      transition: color .2s;
+      transition: color .2s, border-color .2s;
+      padding: 10px 0;
+      border-bottom: 2px solid transparent;
+      display: inline-block;
     }
     .nav-link:hover { color: var(--cream); }
     .nav-cta {
@@ -154,10 +181,10 @@
     }
     .btn-brick {
       background: var(--brick);
-      color: var(--cream);
+      color: var(--bg-deep);
       border: 1px solid var(--brick);
     }
-    .btn-brick:hover { background: var(--brick-lit); transform: translateY(-1px); }
+    .btn-brick:hover { background: var(--brick-lit); color: var(--bg-deep); transform: translateY(-1px); }
     .btn-outline {
       background: transparent;
       color: var(--cream-dim);
@@ -168,6 +195,7 @@
     /* ─── HERO ───────────────────────────────────────── */
     #hero {
       min-height: 100vh;
+      min-height: 100dvh;
       padding-top: 80px;
       display: flex;
       align-items: center;
@@ -219,6 +247,7 @@
       font-size: 38px;
       font-weight: 700;
       color: var(--brick);
+      font-variant-numeric: tabular-nums;
     }
     .stat-label {
       font-family: var(--font-mono);
@@ -290,7 +319,7 @@
       transform: translateX(-50%);
       width: 70%;
       height: 60px;
-      background: radial-gradient(ellipse at center, rgba(192,82,58,.18) 0%, transparent 70%);
+      background: radial-gradient(ellipse at center, rgba(255, 75, 54, 0.18) 0%, transparent 70%);
       pointer-events: none;
       z-index: 3;
     }
@@ -298,7 +327,7 @@
     .hero-floor { position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: var(--line); }
 
     /* ─── SECTIONS SHARED ────────────────────────────── */
-    .sec { min-height: 100vh; display: flex; align-items: center; padding: 80px 0; }
+    .sec { min-height: 100dvh; min-height: 100vh; display: flex; align-items: center; padding: 80px 0; }
     .sec-head { margin-bottom: 40px; }
     .sec-head .display { font-size: clamp(36px,4.5vw,60px); margin-top: 10px; }
 
@@ -415,8 +444,18 @@
     .project-cta:hover { letter-spacing: .04em; }
 
     /* ─── PROJETOS — acordeão ─────────────────────────── */
-    .project-body { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
-    .project-card.open .project-body { max-height: 600px; }
+    .project-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .4s ease;
+      overflow: hidden;
+    }
+    .project-card.open .project-body {
+      grid-template-rows: 1fr;
+    }
+    .project-body-inner {
+      min-height: 0;
+    }
 
     /* ─── CANAL ──────────────────────────────────────── */
     #canal { background: var(--bg-mid); border-top: 1px solid var(--line); }
@@ -512,6 +551,18 @@
       gap: 80px;
       align-items: start;
     }
+    .form-group { position: relative; margin-bottom: 16px; }
+    .form-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      margin-bottom: 6px;
+      padding-left: 2px;
+    }
+    .form-label .required { color: var(--brick); margin-left: 2px; }
     .field {
       display: block;
       width: 100%;
@@ -521,25 +572,25 @@
       color: var(--cream);
       font-family: var(--font-body);
       font-size: 14px;
-      outline: none;
       transition: border-color .2s;
     }
     .field::placeholder { color: var(--cream-dim); }
     .field:focus { border-color: var(--brick-dim); }
-    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line); margin-bottom: 2px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 0; }
     .btn-submit {
       border: none;
       width: 100%;
       font-size: 17px;
       cursor: pointer;
     }
-    .poll-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .poll-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .poll-opt {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 11px;
       letter-spacing: .08em;
       text-transform: uppercase;
-      padding: 8px 14px;
+      padding: 12px 16px;
+      min-height: 44px;
       background: transparent;
       border: 1px solid var(--line-mid);
       color: var(--cream-dim);
@@ -597,6 +648,9 @@
     }
     .mobile-nav-link:hover { color: var(--brick); }
 
+    /* ─── NAV ACTIVE STATE ────────────────────────────── */
+    .nav-link.active { color: var(--cream); border-bottom-color: var(--brick); }
+
     /* ─── RESPONSIVE ─────────────────────────────────── */
     @media (max-width: 900px) {
       .container { padding: 0 20px; }
@@ -624,19 +678,46 @@
       footer { flex-direction: column; gap: 12px; text-align: center; }
     }
 
+    @media (max-width: 480px) {
+      .hero-stats { flex-direction: column; gap: 16px; align-items: flex-start; }
+      .hero-stats .v-rule { display: none; }
+      .cap-grid { grid-template-columns: 1fr; }
+      .cap-cell { border-right: none; }
+      .link-row { grid-template-columns: 1fr; }
+      .project-title { font-size: 20px; }
+      .sec-head .display { font-size: clamp(28px, 8vw, 36px); }
+    }
+
     /* ─── REDUCED MOTION ─────────────────────────────── */
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
       * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+    .loading-spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
   </style>
 </head>
 
 <body>
 
+<!-- ─── SKIP LINK (a11y) ──────────────────────────────── -->
+<a href="#hero" class="skip-link">Pular para conteúdo principal</a>
+
 <!-- ─── MOBILE NAV ─────────────────────────────────────── -->
 <div id="mobile-nav">
-  <button onclick="closeMobileNav()" style="position:absolute;top:20px;right:20px;background:none;border:none;cursor:pointer">
+  <button onclick="closeMobileNav()" aria-label="Fechar menu" style="position:absolute;top:20px;right:20px;background:none;border:none;cursor:pointer">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--cream-dim)" stroke-width="1.5">
       <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
     </svg>
@@ -680,9 +761,9 @@
 
         <!-- Left: copy -->
         <div class="reveal">
-          <div class="hero-badge"><span class="badge-dot"></span>Disponível para projetos — Q3 2026</div>
+          <div class="hero-badge"><span class="badge-dot"></span>Disponível para projetos · Q3 2026</div>
 
-          <p class="label" style="margin-bottom:22px">01 — Ricardo Filgueiras</p>
+          <p class="label" style="margin-bottom:22px">PERFIL</p>
 
           <h1 class="display" style="font-size:clamp(58px,8.5vw,100px);margin-bottom:20px">
             ENGENHARIA<br>QUE NÃO<br>SAI DE<br>MODA.
@@ -691,7 +772,7 @@
           <div style="width:52px;height:3px;background:var(--brick);margin-bottom:20px"></div>
 
           <p class="body-sm" style="max-width:420px;margin-bottom:32px">
-            Pipelines, agentes de IA e webapps full stack Python —
+            Pipelines, agentes de IA e webapps full stack Python:
             do dado bruto à decisão estratégica.
           </p>
 
@@ -749,7 +830,7 @@
     <div class="container">
 
       <div class="sec-head reveal">
-        <p class="label">02 — O que eu ofereço</p>
+        <p class="label">SERVIÇOS</p>
         <h2 class="display">SERVIÇOS</h2>
       </div>
 
@@ -792,146 +873,154 @@
     <div class="container">
 
       <div class="sec-head reveal">
-        <p class="label">03 — Cases</p>
+        <p class="label">PORTFÓLIO</p>
         <h2 class="display">PROJETOS</h2>
       </div>
 
       <!-- Project 01 -->
       <div class="project-card open reveal">
-        <div class="project-header" onclick="toggleProjeto(this)" role="button" aria-expanded="true">
+        <div class="project-header" onclick="toggleProjeto(this)" onkeydown="handleProjetoKey(event, this)" role="button" tabindex="0" aria-expanded="true">
           <div class="project-header-left">
             <span class="project-num">projeto 01</span>
-            <span class="project-title">Segmentação de Clientes — Clustering</span>
+            <span class="project-title">Segmentação de Clientes · Clustering</span>
           </div>
           <svg class="project-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <polyline points="6 9 12 15 18 9"/>
           </svg>
         </div>
         <div class="project-body">
-          <div class="project-cols">
-            <div class="project-col">
-              <p class="col-label">Problema</p>
-              <p class="body-sm" style="font-size:12px">Base de clientes sem segmentação estratégica dificultava campanhas e retenção.</p>
+          <div class="project-body-inner">
+            <div class="project-cols">
+              <div class="project-col">
+                <p class="col-label">Problema</p>
+                <p class="body-sm" style="font-size:12px">Base de clientes sem segmentação estratégica dificultava campanhas e retenção.</p>
+              </div>
+              <div class="project-col">
+                <p class="col-label">Solução</p>
+                <p class="body-sm" style="font-size:12px">K-Means clustering + análise RFM em Python com pipeline automatizado de pré-processamento.</p>
+              </div>
+              <div class="project-col">
+                <p class="col-label">Resultado</p>
+                <p class="body-sm" style="font-size:12px">5 segmentos claros com táticas de retenção diferenciadas por grupo.</p>
+              </div>
             </div>
-            <div class="project-col">
-              <p class="col-label">Solução</p>
-              <p class="body-sm" style="font-size:12px">K-Means clustering + análise RFM em Python com pipeline automatizado de pré-processamento.</p>
+            <div class="project-footer">
+              <div class="tag-row">
+                <span class="tag">Python</span><span class="tag">Sklearn</span><span class="tag">Pandas</span>
+              </div>
+              <a href="https://github.com/Ricardo-Filgueiras" target="_blank" class="project-cta">VER →</a>
             </div>
-            <div class="project-col">
-              <p class="col-label">Resultado</p>
-              <p class="body-sm" style="font-size:12px">5 segmentos claros com táticas de retenção diferenciadas por grupo.</p>
-            </div>
-          </div>
-          <div class="project-footer">
-            <div class="tag-row">
-              <span class="tag">Python</span><span class="tag">Sklearn</span><span class="tag">Pandas</span>
-            </div>
-            <a href="https://github.com/Ricardo-Filgueiras" target="_blank" class="project-cta">VER →</a>
           </div>
         </div>
       </div>
 
       <!-- Project 02 -->
       <div class="project-card reveal" style="transition-delay:.05s">
-        <div class="project-header" onclick="toggleProjeto(this)" role="button" aria-expanded="false">
+        <div class="project-header" onclick="toggleProjeto(this)" onkeydown="handleProjetoKey(event, this)" role="button" tabindex="0" aria-expanded="false">
           <div class="project-header-left">
             <span class="project-num">projeto 02</span>
-            <span class="project-title">Maestro Airflow — Orquestração de Pipelines</span>
+            <span class="project-title">Maestro Airflow · Orquestração de Pipelines</span>
           </div>
           <svg class="project-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <polyline points="6 9 12 15 18 9"/>
           </svg>
         </div>
         <div class="project-body">
-          <div class="project-cols">
-            <div class="project-col">
-              <p class="col-label">Problema</p>
-              <p class="body-sm" style="font-size:12px">Processos manuais e dependentes de intervenção humana para ingestão de dados diários.</p>
+          <div class="project-body-inner">
+            <div class="project-cols">
+              <div class="project-col">
+                <p class="col-label">Problema</p>
+                <p class="body-sm" style="font-size:12px">Processos manuais e dependentes de intervenção humana para ingestão de dados diários.</p>
+              </div>
+              <div class="project-col">
+                <p class="col-label">Solução</p>
+                <p class="body-sm" style="font-size:12px">DAGs Airflow com monitoramento, retry automático e alertas configurados via Docker.</p>
+              </div>
+              <div class="project-col">
+                <p class="col-label">Resultado</p>
+                <p class="body-sm" style="font-size:12px">Pipeline 100% automatizado com visibilidade em tempo real e zero intervenção manual.</p>
+              </div>
             </div>
-            <div class="project-col">
-              <p class="col-label">Solução</p>
-              <p class="body-sm" style="font-size:12px">DAGs Airflow com monitoramento, retry automático e alertas configurados via Docker.</p>
+            <div class="project-footer">
+              <div class="tag-row">
+                <span class="tag">Airflow</span><span class="tag">Docker</span><span class="tag">Python</span>
+              </div>
+              <a href="https://github.com/Ricardo-Filgueiras" target="_blank" class="project-cta">VER →</a>
             </div>
-            <div class="project-col">
-              <p class="col-label">Resultado</p>
-              <p class="body-sm" style="font-size:12px">Pipeline 100% automatizado com visibilidade em tempo real e zero intervenção manual.</p>
-            </div>
-          </div>
-          <div class="project-footer">
-            <div class="tag-row">
-              <span class="tag">Airflow</span><span class="tag">Docker</span><span class="tag">Python</span>
-            </div>
-            <a href="https://github.com/Ricardo-Filgueiras" target="_blank" class="project-cta">VER →</a>
           </div>
         </div>
       </div>
 
       <!-- Project 03 -->
       <div class="project-card reveal" style="transition-delay:.1s">
-        <div class="project-header" onclick="toggleProjeto(this)" role="button" aria-expanded="false">
+        <div class="project-header" onclick="toggleProjeto(this)" onkeydown="handleProjetoKey(event, this)" role="button" tabindex="0" aria-expanded="false">
           <div class="project-header-left">
             <span class="project-num">projeto 03</span>
-            <span class="project-title">AgentesIA — Análise com Multi-Agentes</span>
+            <span class="project-title">AgentesIA · Análise com Multi-Agentes</span>
           </div>
           <svg class="project-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <polyline points="6 9 12 15 18 9"/>
           </svg>
         </div>
         <div class="project-body">
-          <div class="project-cols">
-            <div class="project-col">
-              <p class="col-label">Problema</p>
-              <p class="body-sm" style="font-size:12px">Análises exploratórias repetitivas consumindo tempo de engenheiros sênior.</p>
+          <div class="project-body-inner">
+            <div class="project-cols">
+              <div class="project-col">
+                <p class="col-label">Problema</p>
+                <p class="body-sm" style="font-size:12px">Análises exploratórias repetitivas consumindo tempo de engenheiros sênior.</p>
+              </div>
+              <div class="project-col">
+                <p class="col-label">Solução</p>
+                <p class="body-sm" style="font-size:12px">Sistema de multi-agentes LLM para análise exploratória e geração automática de relatórios.</p>
+              </div>
+              <div class="project-col">
+                <p class="col-label">Resultado</p>
+                <p class="body-sm" style="font-size:12px">Redução de 70% no tempo gasto em análise exploratória por sprint.</p>
+              </div>
             </div>
-            <div class="project-col">
-              <p class="col-label">Solução</p>
-              <p class="body-sm" style="font-size:12px">Sistema de multi-agentes LLM para análise exploratória e geração automática de relatórios.</p>
+            <div class="project-footer">
+              <div class="tag-row">
+                <span class="tag">LLMs</span><span class="tag">Python</span><span class="tag">API</span>
+              </div>
+              <a href="https://github.com/Ricardo-Filgueiras" target="_blank" class="project-cta">VER →</a>
             </div>
-            <div class="project-col">
-              <p class="col-label">Resultado</p>
-              <p class="body-sm" style="font-size:12px">Redução de 70% no tempo gasto em análise exploratória por sprint.</p>
-            </div>
-          </div>
-          <div class="project-footer">
-            <div class="tag-row">
-              <span class="tag">LLMs</span><span class="tag">Python</span><span class="tag">API</span>
-            </div>
-            <a href="https://github.com/Ricardo-Filgueiras" target="_blank" class="project-cta">VER →</a>
           </div>
         </div>
       </div>
 
       <!-- Project 04 -->
       <div class="project-card reveal" style="transition-delay:.15s">
-        <div class="project-header" onclick="toggleProjeto(this)" role="button" aria-expanded="false">
+        <div class="project-header" onclick="toggleProjeto(this)" onkeydown="handleProjetoKey(event, this)" role="button" tabindex="0" aria-expanded="false">
           <div class="project-header-left">
             <span class="project-num">projeto 04</span>
-            <span class="project-title">Performance Comercial — Power BI</span>
+            <span class="project-title">Performance Comercial · Power BI</span>
           </div>
           <svg class="project-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <polyline points="6 9 12 15 18 9"/>
           </svg>
         </div>
         <div class="project-body">
-          <div class="project-cols">
-            <div class="project-col">
-              <p class="col-label">Problema</p>
-              <p class="body-sm" style="font-size:12px">KPIs comerciais espalhados em planilhas sem visão consolidada para tomada de decisão.</p>
+          <div class="project-body-inner">
+            <div class="project-cols">
+              <div class="project-col">
+                <p class="col-label">Problema</p>
+                <p class="body-sm" style="font-size:12px">KPIs comerciais espalhados em planilhas sem visão consolidada para tomada de decisão.</p>
+              </div>
+              <div class="project-col">
+                <p class="col-label">Solução</p>
+                <p class="body-sm" style="font-size:12px">Dashboard Power BI com modelagem DAX, conexão automatizada e visual Figma-first.</p>
+              </div>
+              <div class="project-col">
+                <p class="col-label">Resultado</p>
+                <p class="body-sm" style="font-size:12px">Decisões semanais baseadas em dados com visão executiva em tempo real.</p>
+              </div>
             </div>
-            <div class="project-col">
-              <p class="col-label">Solução</p>
-              <p class="body-sm" style="font-size:12px">Dashboard Power BI com modelagem DAX, conexão automatizada e visual Figma-first.</p>
+            <div class="project-footer">
+              <div class="tag-row">
+                <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Figma</span>
+              </div>
+              <a href="https://github.com/Ricardo-Filgueiras" target="_blank" class="project-cta">VER →</a>
             </div>
-            <div class="project-col">
-              <p class="col-label">Resultado</p>
-              <p class="body-sm" style="font-size:12px">Decisões semanais baseadas em dados com visão executiva em tempo real.</p>
-            </div>
-          </div>
-          <div class="project-footer">
-            <div class="tag-row">
-              <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Figma</span>
-            </div>
-            <a href="https://github.com/Ricardo-Filgueiras" target="_blank" class="project-cta">VER →</a>
           </div>
         </div>
       </div>
@@ -945,7 +1034,7 @@
       <div class="canal-grid">
 
         <div class="reveal">
-          <p class="label">04 — Conteúdo</p>
+          <p class="label">YOUTUBE</p>
           <h2 class="display" style="font-size:clamp(32px,4vw,50px);margin-top:10px;margin-bottom:16px">
             YOUTUBE<br>COMO<br>PROVA
           </h2>
@@ -959,7 +1048,7 @@
         <div class="vid-grid reveal" style="transition-delay:.1s">
 
           <a href="https://youtu.be/iiqFbGzBG3k" target="_blank" class="vid-thumb featured">
-            <img src="https://img.youtube.com/vi/iiqFbGzBG3k/hqdefault.jpg" alt="Whisk Labs — Agentes e workflows de IA">
+            <img src="https://img.youtube.com/vi/iiqFbGzBG3k/hqdefault.jpg" alt="Whisk Labs — Agentes e workflows de IA" loading="lazy" width="480" height="360">
             <div class="vid-play">
               <div class="vid-play-icon">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
@@ -968,7 +1057,7 @@
           </a>
 
           <a href="https://youtu.be/r_DCwsU74C0" target="_blank" class="vid-thumb">
-            <img src="https://img.youtube.com/vi/r_DCwsU74C0/hqdefault.jpg" alt="Gemini & GEM">
+            <img src="https://img.youtube.com/vi/r_DCwsU74C0/hqdefault.jpg" alt="Gemini &amp; GEM" loading="lazy" width="480" height="360">
             <div class="vid-play">
               <div class="vid-play-icon">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
@@ -977,7 +1066,7 @@
           </a>
 
           <a href="https://youtu.be/Wkdw8GNGFPo" target="_blank" class="vid-thumb">
-            <img src="https://img.youtube.com/vi/Wkdw8GNGFPo/hqdefault.jpg" alt="Google Gemini CLI">
+            <img src="https://img.youtube.com/vi/Wkdw8GNGFPo/hqdefault.jpg" alt="Google Gemini CLI" loading="lazy" width="480" height="360">
             <div class="vid-play">
               <div class="vid-play-icon">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
@@ -986,7 +1075,7 @@
           </a>
 
           <a href="https://youtu.be/gOZwKwzYl8Y" target="_blank" class="vid-thumb">
-            <img src="https://img.youtube.com/vi/gOZwKwzYl8Y/hqdefault.jpg" alt="Dashboard Design">
+            <img src="https://img.youtube.com/vi/gOZwKwzYl8Y/hqdefault.jpg" alt="Dashboard Design" loading="lazy" width="480" height="360">
             <div class="vid-play">
               <div class="vid-play-icon">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
@@ -1003,10 +1092,10 @@
   <section id="quote">
     <div class="container">
       <div style="text-align:center" class="reveal">
-        <p class="display" style="font-size:clamp(22px,3.2vw,38px);line-height:1.25">
+        <blockquote class="display" style="font-size:clamp(22px,3.2vw,38px);line-height:1.45">
           "Dados não estruturados não escalam.<br>
           <span style="color:var(--brick)">Engenharia de excelência</span> é a base de toda decisão estratégica."
-        </p>
+        </blockquote>
       </div>
     </div>
   </section>
@@ -1055,7 +1144,7 @@
       <div class="contact-grid">
 
         <div class="reveal">
-          <p class="label" style="margin-bottom:16px">05 — Contato</p>
+          <p class="label" style="margin-bottom:16px">CONTATO</p>
           <h2 class="display" style="font-size:clamp(44px,6vw,80px);margin-bottom:20px">
             VAMOS<br>CONSTRUIR<br>ALGO?
           </h2>
@@ -1069,18 +1158,29 @@
         </div>
 
         <form class="reveal" style="transition-delay:.15s" action="#" method="POST">
-          <p class="label" style="margin-bottom:12px">Qual seu principal desafio?</p>
-          <div class="poll-row">
-            <button type="button" class="poll-opt" onclick="selectDesafio(this, 'Quero automatizar processos com agentes de IA. Contexto: ')">Automatizar com IA</button>
-            <button type="button" class="poll-opt" onclick="selectDesafio(this, 'Preciso estruturar dados e pipelines. Contexto: ')">Dados &amp; pipelines</button>
-            <button type="button" class="poll-opt" onclick="selectDesafio(this, 'Quero criar um produto ou webapp. Contexto: ')">Produto / webapp</button>
-          </div>
+          <fieldset style="border:none;padding:0;margin:0 0 14px 0">
+            <legend class="label" style="margin-bottom:12px">Qual seu principal desafio?</legend>
+            <div class="poll-row" role="group">
+              <button type="button" class="poll-opt" onclick="selectDesafio(this, 'Quero automatizar processos com agentes de IA. Contexto: ')">Automatizar com IA</button>
+              <button type="button" class="poll-opt" onclick="selectDesafio(this, 'Preciso estruturar dados e pipelines. Contexto: ')">Dados &amp; pipelines</button>
+              <button type="button" class="poll-opt" onclick="selectDesafio(this, 'Quero criar um produto ou webapp. Contexto: ')">Produto / webapp</button>
+            </div>
+          </fieldset>
           <div class="field-row">
-            <input type="text"  name="nome"  placeholder="Nome"  required class="field">
-            <input type="email" name="email" placeholder="Email" required class="field">
+            <div class="form-group">
+              <label for="field-nome" class="form-label">Nome <span class="required">*</span></label>
+              <input type="text" id="field-nome" name="nome" placeholder="Seu nome" required class="field">
+            </div>
+            <div class="form-group">
+              <label for="field-email" class="form-label">Email <span class="required">*</span></label>
+              <input type="email" id="field-email" name="email" placeholder="seu@email.com" required class="field">
+            </div>
           </div>
-          <textarea name="mensagem" placeholder="Mensagem..." rows="5" required
-                    class="field" style="resize:none;display:block;margin-bottom:2px"></textarea>
+          <div class="form-group">
+            <label for="field-msg" class="form-label">Mensagem <span class="required">*</span></label>
+            <textarea id="field-msg" name="mensagem" placeholder="Descreva seu desafio..." rows="5" required
+                      class="field" style="resize:none;display:block"></textarea>
+          </div>
           <button type="submit" class="btn btn-brick btn-submit">Enviar Mensagem →</button>
         </form>
 
@@ -1108,15 +1208,33 @@
   );
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  // ── Nav on scroll ──────────────────────────────────
+  // ── Nav on scroll + active section tracking ────────
   const nav = document.getElementById('nav');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('section[id]');
+
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    },
+    { rootMargin: '-40% 0px -55% 0px' }
+  );
+  sections.forEach(sec => sectionObserver.observe(sec));
+
   window.addEventListener('scroll', () => {
     nav.classList.toggle('scrolled', window.scrollY > 40);
   }, { passive: true });
 
   // ── Mobile nav ─────────────────────────────────────
-  function openMobileNav()  { document.getElementById('mobile-nav').classList.add('open'); document.body.style.overflow = 'hidden'; }
-  function closeMobileNav() { document.getElementById('mobile-nav').classList.remove('open'); document.body.style.overflow = ''; }
+  const openMobileNav = () => { document.getElementById('mobile-nav').classList.add('open'); document.body.style.overflow = 'hidden'; };
+  const closeMobileNav = () => { document.getElementById('mobile-nav').classList.remove('open'); document.body.style.overflow = ''; };
 
   // ── Terminal do hero (revela linha a linha) ─────────
   const termLines  = [...document.querySelectorAll('#term-code p')];
@@ -1154,6 +1272,14 @@
     if (!wasOpen) {
       card.classList.add('open');
       headerEl.setAttribute('aria-expanded', 'true');
+    }
+  };
+
+  // ── Keyboard support para acordeão (a11y) ──────────
+  const handleProjetoKey = (e, el) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleProjeto(el);
     }
   };
 </script>
