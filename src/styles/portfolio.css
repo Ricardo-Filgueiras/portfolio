@@ -1,0 +1,676 @@
+/* ==========================================================================
+   Portfólio — Ricardo Filgueiras
+   Sistema visual: Base dupla (#FFFFFF / #F4F5F7 / #141517) + Laranja-ponte (#E05B26)
+   Tipografia única: DM Sans (400, 500, 600, 700)
+   ========================================================================== */
+
+:root {
+  --base-clara: #FFFFFF;
+  --apoio-claro: #F4F5F7;
+  --base-escura: #141517;
+  --laranja: #E05B26;
+  --texto: #1F2937;
+  --texto-claro: #FFFFFF;
+  --verde: #0F766E;
+  --verde-escuro-fundo: #14B8A6;
+  --amarelo: #FFC700;
+
+  /* Tons neutros derivados exclusivamente dos tokens oficiais */
+  --texto-secundario: rgba(31, 41, 55, 0.74);
+  --texto-suave: rgba(31, 41, 55, 0.62);
+  --texto-claro-secundario: rgba(255, 255, 255, 0.76);
+  --borda-sutil: rgba(20, 21, 23, 0.1);
+  --borda-media: rgba(20, 21, 23, 0.18);
+  --borda-escura: rgba(255, 255, 255, 0.14);
+
+  --fonte-principal: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --largura-maxima: 1120px;
+  --raio-padrao: 14px;
+  --raio-card: 16px;
+  --transicao: 180ms ease;
+}
+
+/* Reset e base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-principal);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--texto);
+  background-color: var(--base-clara);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* Foco visível (Acessibilidade AA/AAA) */
+:focus-visible {
+  outline: 2px solid var(--laranja);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--base-escura);
+  color: var(--texto-claro);
+  font-weight: 600;
+  border-radius: var(--raio-padrao);
+  transition: top var(--transicao);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Container e ritmo de seções */
+.container {
+  width: 100%;
+  max-width: var(--largura-maxima);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.section {
+  padding-block: 4.5rem;
+}
+
+.section--clara {
+  background-color: var(--base-clara);
+}
+
+.section--apoio {
+  background-color: var(--apoio-claro);
+}
+
+.section-header {
+  max-width: 40rem;
+  margin-bottom: 2.5rem;
+}
+
+.section-title {
+  font-size: clamp(1.625rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--base-escura);
+  margin-bottom: 0.875rem;
+}
+
+.section-lead {
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--texto-secundario);
+}
+
+.accent {
+  color: var(--laranja);
+}
+
+/* ==========================================================================
+   1. Topo simples
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--borda-sutil);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.5rem;
+  gap: 1rem;
+}
+
+.brand {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--base-escura);
+  white-space: nowrap;
+}
+
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--borda-media);
+  border-radius: 10px;
+  color: var(--base-escura);
+  cursor: pointer;
+  transition: background-color var(--transicao), border-color var(--transicao);
+}
+
+.nav-toggle:hover {
+  background-color: var(--apoio-claro);
+}
+
+.site-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--base-clara);
+  border-bottom: 1px solid var(--borda-sutil);
+  padding: 1rem 1.25rem 1.5rem;
+}
+
+.site-nav.is-open {
+  display: block;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nav-link {
+  display: block;
+  padding: 0.75rem 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--texto);
+  border-radius: 8px;
+  transition: color var(--transicao), background-color var(--transicao);
+}
+
+.nav-link:hover {
+  color: var(--base-escura);
+  background-color: var(--apoio-claro);
+}
+
+/* ==========================================================================
+   Botões
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.8125rem 1.5rem;
+  font-family: var(--fonte-principal);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: var(--raio-padrao);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--transicao),
+    border-color var(--transicao),
+    transform var(--transicao);
+}
+
+.btn--primary {
+  background-color: var(--base-escura);
+  color: var(--texto-claro);
+}
+
+.btn--primary:hover {
+  background-color: var(--texto);
+  transform: translateY(-1px);
+}
+
+.btn--secondary {
+  background-color: var(--base-clara);
+  color: var(--base-escura);
+  border-color: var(--borda-media);
+}
+
+.btn--secondary:hover {
+  background-color: var(--apoio-claro);
+  border-color: var(--base-escura);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   2. Hero
+   ========================================================================== */
+.hero {
+  padding-block: 3.5rem 4.5rem;
+  background-color: var(--base-clara);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-content {
+  max-width: 36rem;
+}
+
+.hero-title {
+  font-size: clamp(2.125rem, 6.2vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--base-escura);
+  margin-bottom: 1.25rem;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.0625rem, 2.2vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--texto-secundario);
+  margin-bottom: 2rem;
+  max-width: 32rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hero-actions .btn {
+  width: 100%;
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-figure {
+  margin: 0;
+  width: 100%;
+  max-width: 460px;
+  background-color: var(--base-clara);
+}
+
+.hero-image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: brightness(1.03) contrast(1.04);
+  -webkit-mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 64%, transparent 98%);
+  mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 64%, transparent 98%);
+}
+
+/* ==========================================================================
+   3. Vídeos / bastidores do cotidiano
+   ========================================================================== */
+.video-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.video-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--base-clara);
+  border: 1px solid var(--borda-sutil);
+  border-radius: var(--raio-card);
+  overflow: hidden;
+}
+
+.video-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background-color: var(--base-escura);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--texto-claro);
+}
+
+.video-play-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  border: 1px solid var(--borda-escura);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.video-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.video-tag {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+.video-title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--base-escura);
+}
+
+.video-desc {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--texto-secundario);
+}
+
+.section-cta {
+  margin-top: 2rem;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--base-escura);
+  border-bottom: 1.5px solid var(--laranja);
+  padding-bottom: 0.125rem;
+  transition: color var(--transicao);
+}
+
+.text-link:hover {
+  color: var(--laranja);
+}
+
+/* ==========================================================================
+   4. Vídeos curtos para negócios locais
+   ========================================================================== */
+.local-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.local-copy {
+  max-width: 36rem;
+}
+
+.local-copy .section-lead + .section-lead {
+  margin-top: 0.875rem;
+}
+
+.local-cta {
+  margin-top: 1.75rem;
+}
+
+.segment-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.875rem;
+}
+
+.segment-card {
+  padding: 1.25rem 1.375rem;
+  background-color: var(--apoio-claro);
+  border: 1px solid var(--borda-sutil);
+  border-radius: var(--raio-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.segment-name {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--base-escura);
+}
+
+.segment-note {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+/* ==========================================================================
+   5. Projetos e código (secundário)
+   ========================================================================== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.project-card {
+  padding: 1.5rem;
+  background-color: var(--base-clara);
+  border: 1px solid var(--borda-sutil);
+  border-radius: var(--raio-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.project-card--featured {
+  border-color: var(--borda-media);
+}
+
+.project-title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--base-escura);
+}
+
+.project-desc {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--texto-secundario);
+}
+
+.project-meta {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+/* ==========================================================================
+   6. Rodapé
+   ========================================================================== */
+.site-footer {
+  background-color: var(--base-escura);
+  color: var(--texto-claro);
+  padding-block: 3.5rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.footer-brand {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.footer-promise {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--texto-claro-secundario);
+  max-width: 28rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+.footer-link {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--texto-claro-secundario);
+  transition: color var(--transicao);
+}
+
+.footer-link:hover {
+  color: var(--texto-claro);
+}
+
+/* ==========================================================================
+   Responsividade (Tablet e Desktop)
+   ========================================================================== */
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 2rem;
+  }
+
+  .hero-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .hero-actions .btn {
+    width: auto;
+  }
+
+  .video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    display: block;
+    position: static;
+    background: transparent;
+    border-bottom: none;
+    padding: 0;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .nav-link {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .section {
+    padding-block: 5.5rem;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 960px) {
+  .hero {
+    padding-block: 5rem 6rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3.5rem;
+  }
+
+  .video-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .local-layout {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+}
+
+/* ==========================================================================
+   Redução de movimento (Acessibilidade)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ricardo Filgueiras — Links rápidos</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 40'%3E%3Cpolygon points='22,2 42,38 22,28' fill='%23E05B26'/%3E%3Cpolygon points='22,2 2,38 22,28' fill='%23141517'/%3E%3Cpolygon points='2,38 42,38 22,28' fill='%231F2937'/%3E%3C/svg%3E">
+  <meta name="description"
+    content="Você já vive dentro de sistemas de dados. Só não tinha percebido. Acesse os vídeos e canais de Ricardo Filgueiras.">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Ricardo Filgueiras — Links rápidos">
+  <meta property="og:description"
+    content="Você já vive dentro de sistemas de dados. Só não tinha percebido.">
+  <meta property="og:url" content="https://ricardo-filgueiras.github.io/portfolio/links.html">
+
+  <!-- Tipografia única: DM Sans (apenas pesos 400 e 700 para carregamento instantâneo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --base-clara: #FFFFFF;
+      --apoio-claro: #F4F5F7;
+      --base-escura: #141517;
+      --laranja: #E05B26;
+      --texto: #1F2937;
+      --texto-claro: #FFFFFF;
+      --verde: #0F766E;
+      --verde-escuro-fundo: #14B8A6;
+      --amarelo: #FFC700;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 400;
+      color: var(--texto-claro);
+      background-color: var(--base-escura);
+      background-image:
+        radial-gradient(circle at 8% 6%, rgba(224, 91, 38, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 92% 94%, rgba(224, 91, 38, 0.11) 0%, transparent 44%),
+        linear-gradient(128deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.03) 34%, transparent 34.2%),
+        linear-gradient(232deg, rgba(255, 255, 255, 0.022) 0%, rgba(255, 255, 255, 0.022) 28%, transparent 28.2%),
+        linear-gradient(160deg, #23262B 0%, #141517 52%, #0D0E10 100%);
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.25rem 1.25rem;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    main {
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      margin: 0 0 0.625rem;
+      font-size: 1.625rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--texto-claro);
+    }
+
+    .promise {
+      margin: 0 auto 2rem;
+      max-width: 34ch;
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .accent {
+      color: var(--laranja);
+      font-weight: 700;
+    }
+
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 3.375rem;
+      padding: 0.9375rem 1.25rem;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none;
+      transition:
+        background-color 160ms ease,
+        border-color 160ms ease,
+        transform 160ms ease;
+    }
+
+    .link-btn:focus-visible {
+      outline: 2px solid var(--laranja);
+      outline-offset: 3px;
+    }
+
+    .link-btn--primary {
+      background-color: var(--base-clara);
+      color: var(--base-escura);
+      border: 1px solid var(--base-clara);
+    }
+
+    .link-btn--primary:hover {
+      background-color: var(--apoio-claro);
+      border-color: var(--apoio-claro);
+      transform: translateY(-1px);
+    }
+
+    .link-btn--secondary {
+      background-color: rgba(255, 255, 255, 0.06);
+      color: var(--texto-claro);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .link-btn--secondary:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .footer-note {
+      margin: 2rem auto 0;
+      max-width: 38ch;
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .link-btn {
+        transition: none;
+      }
+
+      .link-btn:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <!-- 1. Marca simples (triângulo low-poly neutro para deixar o único destaque laranja na palavra "dados") -->
+    <div class="brand-mark" aria-hidden="true">
+      <svg width="44" height="40" viewBox="0 0 44 40" fill="none">
+        <polygon points="22,2 42,38 22,28" fill="#FFFFFF" fill-opacity="0.9" />
+        <polygon points="22,2 2,38 22,28" fill="#FFFFFF" fill-opacity="0.45" />
+        <polygon points="2,38 42,38 22,28" fill="#FFFFFF" fill-opacity="0.22" />
+      </svg>
+    </div>
+
+    <!-- 2. Nome -->
+    <h1>Ricardo Filgueiras</h1>
+
+    <!-- 3. Promessa oficial com "dados" em laranja -->
+    <p class="promise">
+      Você já vive dentro de sistemas de <span class="accent">dados</span>. Só não tinha percebido.
+    </p>
+
+    <!-- 4. Botões grandes, um por linha, na ordem exata -->
+    <ul class="links-list">
+      <li>
+        <a
+          class="link-btn link-btn--primary"
+          href="https://youtube.com/@ricardofilgueiras_datascience"
+          target="_blank"
+          rel="noopener noreferrer">
+          Ver os vídeos no YouTube →
+        </a>
+      </li>
+      <li>
+        <a
+          class="link-btn link-btn--secondary"
+          href="https://www.instagram.com/cientista_d_dados/"
+          target="_blank"
+          rel="noopener noreferrer">
+          Instagram
+        </a>
+      </li>
+      <li>
+        <a
+          class="link-btn link-btn--secondary"
+          href="https://www.threads.com/@cientista_d_dados"
+          target="_blank"
+          rel="noopener noreferrer">
+          Threads
+        </a>
+      </li>
+      <li>
+        <a
+          class="link-btn link-btn--secondary"
+          href="https://www.tiktok.com/@ricardo.filgueira"
+          target="_blank"
+          rel="noopener noreferrer">
+          TikTok
+        </a>
+      </li>
+      <li>
+        <a
+          class="link-btn link-btn--secondary"
+          href="https://ricardo-filgueiras.github.io/portfolio/">
+          Portfólio
+        </a>
+      </li>
+      <li>
+        <a
+          class="link-btn link-btn--secondary"
+          href="https://github.com/Ricardo-Filgueiras/portfolio"
+          target="_blank"
+          rel="noopener noreferrer">
+          GitHub
+        </a>
+      </li>
+    </ul>
+
+    <!-- 5. Rodapé curto -->
+    <p class="footer-note">
+      Também faço vídeos curtos para negócios locais. Os vídeos do canal mostram o formato e a qualidade.
+    </p>
+  </main>
+</body>
+
+</html>
